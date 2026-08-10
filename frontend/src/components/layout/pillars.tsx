@@ -18,8 +18,9 @@ export function Pillars({ locale, dict }: { locale: Locale; dict: Dictionary }) 
     {
       id: "sauce",
       image: "signatureSauceBoat",
-      title: dict.sauce.steps[0].title,
-      caption: dict.sauce.steps[0].caption,
+      title: dict.sauce.eyebrow,
+      // Brand-supplied: it is on the recipe card in the photography.
+      caption: dict.sauce.recipeNote,
     },
     {
       id: "room",
@@ -52,18 +53,6 @@ export function Pillars({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             </h2>
 
             <p className="mt-5 text-sm leading-relaxed text-muted">{dict.signature.intro}</p>
-
-            <dl className="mt-8 border-t-3 border-ink">
-              {dict.sauce.steps.slice(0, 3).map((step) => (
-                <div
-                  key={step.index}
-                  className="flex items-baseline justify-between gap-4 border-b border-ink py-3"
-                >
-                  <dt className="u-meta-sm text-muted">{step.title}</dt>
-                  <dd className="u-meta u-numeral text-ink">{step.index}</dd>
-                </div>
-              ))}
-            </dl>
           </StaggerItem>
 
           {/* Trailing image panel. */}

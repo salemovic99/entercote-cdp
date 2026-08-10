@@ -1,17 +1,16 @@
 import { Section, SectionBar } from "@/components/layout/section";
-import { DirectionalReveal, SectionReveal, StaggerContainer, StaggerItem } from "@/components/motion";
+import { DirectionalReveal, SectionReveal } from "@/components/motion";
 import { BrandImage } from "@/components/ui/brand-image";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { sectionId } from "@/i18n/routing";
 
 /**
- * The story — the sauce, the 1930 heritage, and the four-step sequence.
+ * The story — the sauce and the 1930 heritage.
  *
- * Two stacked bordered panels: a black-barred headline block over an image /
- * text split, then the sequence as a tiled row. The `1930` numeral is set at
- * display scale in bordeaux, which is the only place a number carries that
- * much weight on the page.
+ * A black-barred headline block over an image / text split. The `1930` numeral
+ * is set at display scale in bordeaux, which is the only place a number carries
+ * that much weight on the page.
  */
 export function StorySection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -62,30 +61,6 @@ export function StorySection({ locale, dict }: { locale: Locale; dict: Dictionar
         </div>
       </SectionReveal>
 
-      {/* Sauce → steak → frites → the perfect bite. */}
-      <div className="u-box mt-6 overflow-hidden">
-        <StaggerContainer
-          as="ol"
-          className="-me-[3px] -mb-[3px] grid gap-0 sm:grid-cols-2 lg:grid-cols-4"
-          stagger={0.06}
-        >
-          {dict.sauce.steps.map((step) => (
-            <StaggerItem
-              as="li"
-              key={step.index}
-              className="group border-b-3 border-e-3 border-ink p-6 transition-colors duration-150 hover:bg-ink"
-            >
-              <span className="u-meta u-numeral text-accent">{step.index}</span>
-              <h4 className="u-headline mt-3 text-xl text-ink transition-colors duration-150 group-hover:text-paper">
-                {step.title}
-              </h4>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted transition-colors duration-150 group-hover:text-paper/70">
-                {step.caption}
-              </p>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </div>
     </Section>
   );
 }

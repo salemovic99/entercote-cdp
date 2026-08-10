@@ -89,12 +89,6 @@ const en = {
     titleLine2: "behind the steak.",
     body: "A butter sauce built in Genève in 1930 and carried, unchanged in intent, to every table since. It is the reason the plate arrives twice.",
     recipeNote: "Café de Paris · Genève, 1930",
-    steps: [
-      { index: "01", title: "The sauce", caption: "Warm butter, herbs, and a recipe kept close." },
-      { index: "02", title: "The steak", caption: "Thin-carved entrecôte, seared and rested." },
-      { index: "03", title: "The frites", caption: "Cut fine, fried twice, refilled without asking." },
-      { index: "04", title: "The perfect bite", caption: "All three, at once, while it is still hot." },
-    ],
   },
 
   fireToPlate: {

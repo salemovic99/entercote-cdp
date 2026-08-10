@@ -202,6 +202,35 @@ const en = {
     viewPost: "View post",
   },
 
+  reservation: {
+    detailsBar: "Details",
+    summaryBar: "Summary",
+    selectLocation: "Select Location",
+    selectDate: "Select Date",
+    selectTime: "Select Time",
+    partySize: "Party Size",
+    firstName: "First Name",
+    lastName: "Last Name",
+    email: "Email Address",
+    enterFirstName: "ENTER FIRST NAME",
+    enterLastName: "ENTER LAST NAME",
+    enterEmail: "ENTER EMAIL",
+    guests: "Guests",
+    /** Shown in the summary before a field has been filled in. */
+    empty: "—",
+    /** Replace with the real cancellation terms before launch. */
+    policy: "[CANCELLATION POLICY]",
+    confirm: "Confirm Booking",
+    submitting: "Sending",
+    /**
+     * Shown when the booking backend is not wired up. Deliberately does not
+     * claim the reservation was received.
+     */
+    unavailable:
+      "Online booking is not connected yet. Please call the branch to reserve.",
+    required: "Please complete every field before confirming.",
+  },
+
   finalCta: {
     eyebrow: "Reservations",
     titleLine1: "The table",

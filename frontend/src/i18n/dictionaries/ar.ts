@@ -196,6 +196,28 @@ const ar = {
     viewPost: "عرض المنشور",
   },
 
+  reservation: {
+    detailsBar: "التفاصيل",
+    summaryBar: "الملخّص",
+    selectLocation: "اختر الفرع",
+    selectDate: "اختر التاريخ",
+    selectTime: "اختر الوقت",
+    partySize: "عدد الضيوف",
+    firstName: "الاسم الأول",
+    lastName: "اسم العائلة",
+    email: "البريد الإلكتروني",
+    enterFirstName: "اكتب الاسم الأول",
+    enterLastName: "اكتب اسم العائلة",
+    enterEmail: "اكتب البريد الإلكتروني",
+    guests: "الضيوف",
+    empty: "—",
+    policy: "[سياسة الإلغاء]",
+    confirm: "تأكيد الحجز",
+    submitting: "جارٍ الإرسال",
+    unavailable: "الحجز الإلكتروني غير مُفعّل بعد. يُرجى الاتصال بالفرع للحجز.",
+    required: "يُرجى تعبئة جميع الحقول قبل التأكيد.",
+  },
+
   finalCta: {
     eyebrow: "الحجوزات",
     titleLine1: "الطاولة",

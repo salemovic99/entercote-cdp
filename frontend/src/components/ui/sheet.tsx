@@ -29,10 +29,10 @@ type SheetContentProps = React.ComponentProps<typeof SheetPrimitive.Content> & {
 };
 
 const sideStyles: Record<NonNullable<SheetContentProps["side"]>, string> = {
-  end: "inset-y-0 end-0 h-full w-full max-w-sm border-s-3 border-black brand-panel-inline",
-  start: "inset-y-0 start-0 h-full w-full max-w-sm border-e-3 border-black brand-panel-inline-start",
-  top: "inset-x-0 top-0 border-b-3 border-black brand-panel-top",
-  bottom: "inset-x-0 bottom-0 border-t-3 border-black brand-panel-bottom",
+  end: "inset-y-0 end-0 h-full w-full max-w-sm border-s-3 border-paper brand-panel-inline",
+  start: "inset-y-0 start-0 h-full w-full max-w-sm border-e-3 border-paper brand-panel-inline-start",
+  top: "inset-x-0 top-0 border-b-3 border-paper brand-panel-top",
+  bottom: "inset-x-0 bottom-0 border-t-3 border-paper brand-panel-bottom",
 };
 
 export function SheetContent({
@@ -47,7 +47,7 @@ export function SheetContent({
       <SheetPrimitive.Overlay className="brand-overlay fixed inset-0 z-50 bg-black/70" />
       <SheetPrimitive.Content
         className={cn(
-          "fixed z-50 flex flex-col gap-0 bg-green text-white",
+          "fixed z-50 flex flex-col gap-0 bg-ink text-paper",
           sideStyles[side],
           className,
         )}
@@ -58,8 +58,8 @@ export function SheetContent({
         <SheetPrimitive.Close
           className={cn(
             "absolute top-6 end-6 inline-flex size-11 items-center justify-center",
-            "border border-gold/50 text-gold transition-colors duration-200",
-            "hover:bg-gold hover:text-black focus-visible:bg-gold focus-visible:text-black",
+            "border-3 border-paper text-paper transition-colors duration-150",
+            "hover:bg-paper hover:text-ink focus-visible:bg-paper focus-visible:text-ink",
           )}
         >
           <X size={18} strokeWidth={1.5} aria-hidden="true" />

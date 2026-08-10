@@ -30,7 +30,7 @@ export function generateStaticParams(): LocaleParams[] {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#00594f",
+  themeColor: "#000000",
   colorScheme: "light",
 };
 
@@ -48,7 +48,6 @@ export async function generateMetadata({
     metadataBase: new URL(siteUrl),
     ...buildMetadata({
       locale,
-      path: "",
       title:
         locale === "ar"
           ? `${dict.brand.name} | مطعم ستيك فاخر`
@@ -87,7 +86,7 @@ export default async function LocaleLayout({
       <body className="min-h-screen antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[200] focus:border-3 focus:border-black focus:bg-gold focus:px-5 focus:py-3 focus:text-black"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[200] focus:border-3 focus:border-ink focus:bg-accent focus:px-5 focus:py-3 focus:text-accent-ink"
         >
           {dict.nav.skipToContent}
         </a>
@@ -95,7 +94,9 @@ export default async function LocaleLayout({
         <LocaleProvider locale={locale}>
           <CinematicPageTransition />
           <SiteHeader locale={locale} dict={dict} />
-          <main id="main">{children}</main>
+          <main id="main" className="pt-20">
+            {children}
+          </main>
           <SiteFooter locale={locale} dict={dict} />
         </LocaleProvider>
       </body>

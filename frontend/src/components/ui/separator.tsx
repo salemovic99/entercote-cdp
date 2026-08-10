@@ -24,7 +24,7 @@ export function Separator({
       orientation={orientation}
       className={cn(
         "shrink-0",
-        weight === "hair" ? "bg-gold/38" : "bg-black",
+        weight === "hair" ? "bg-ink/25" : "bg-ink",
         orientation === "horizontal"
           ? weight === "hair"
             ? "h-px w-full"

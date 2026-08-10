@@ -1,47 +1,45 @@
 import {
-  Cormorant_Garamond,
+  Hanken_Grotesk,
   IBM_Plex_Sans_Arabic,
+  Inter,
   JetBrains_Mono,
-  Montserrat,
   Noto_Kufi_Arabic,
 } from "next/font/google";
 
 /**
- * The type system.
+ * The type system, per the Brutalist Edition design spec.
  *
  * Latin:
- *  - Cormorant Garamond — cinematic display headlines ONLY.
- *  - Montserrat — the brand voice. Stands in for Gotham (the licensed brand
- *    face, which is not freely embeddable); swap here for licensed Gotham
- *    webfonts in production and nothing else needs to change.
- *  - JetBrains Mono — technical metadata only: index numerals, prices, hours.
+ *  - Hanken Grotesk 700–900 — headlines, uppercase, tight tracking.
+ *  - Inter — prose and descriptions.
+ *  - JetBrains Mono — every label, price, index and metric.
  *
  * Arabic:
+ *  - Noto Kufi Arabic — display. Its geometric weight is the closest Arabic
+ *    counterpart to Hanken Grotesk's blunt display voice.
  *  - IBM Plex Sans Arabic — body and UI.
- *  - Noto Kufi Arabic — display headlines.
  *
  * Arabic never sets in the Latin faces, and never in the mono face — see the
  * `:lang(ar)` rules in `globals.css`.
  */
 
-export const montserrat = Montserrat({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "700"],
-  variable: "--font-montserrat",
+export const hankenGrotesk = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "700", "800", "900"],
+  variable: "--font-hanken",
   display: "swap",
 });
 
-export const cormorant = Cormorant_Garamond({
+export const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
 export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "700"],
   variable: "--font-jetbrains",
   display: "swap",
 });
@@ -62,8 +60,8 @@ export const kufiArabic = Noto_Kufi_Arabic({
 
 /** Every font variable, for the `<html>` element. */
 export const fontVariables = [
-  montserrat.variable,
-  cormorant.variable,
+  hankenGrotesk.variable,
+  inter.variable,
   jetbrainsMono.variable,
   plexArabic.variable,
   kufiArabic.variable,

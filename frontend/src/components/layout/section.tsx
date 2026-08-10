@@ -5,24 +5,22 @@ import { cn } from "@/lib/utils";
 /**
  * Shared section shell.
  *
- * The page walks a deliberate background sequence — white → cream → green →
- * black → white — and `tone` is how each section declares its place in it.
- * Ink colours are set here so no section has to remember which text colour
- * survives on which ground.
+ * The page ground is white throughout — depth comes from stroke weight and
+ * inversion, not from alternating background colours. `tone="ink"` is the one
+ * exception, reserved for the few full-bleed black panels the reference uses
+ * as punctuation.
  */
 
-export type SectionTone = "white" | "cream" | "green" | "black";
+export type SectionTone = "paper" | "ink";
 
 const toneStyles: Record<SectionTone, string> = {
-  white: "bg-white text-ink",
-  cream: "bg-gold-100 text-ink",
-  green: "bg-green text-white",
-  black: "bg-black text-white",
+  paper: "bg-paper text-body",
+  ink: "bg-ink text-paper",
 };
 
 export function Section({
   children,
-  tone = "white",
+  tone = "paper",
   className,
   id,
   bleed = false,
@@ -31,6 +29,7 @@ export function Section({
   children: ReactNode;
   tone?: SectionTone;
   className?: string;
+  /** Anchor target. Nav links scroll here. */
   id?: string;
   /** Skips the inner max-width container, for full-bleed compositions. */
   bleed?: boolean;
@@ -40,17 +39,51 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("relative", toneStyles[tone], className)}
+      className={cn("relative scroll-mt-24", toneStyles[tone], className)}
     >
-      {bleed ? children : <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">{children}</div>}
+      {bleed ? (
+        children
+      ) : (
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6">{children}</div>
+      )}
     </section>
   );
 }
 
 /**
- * The gold eyebrow + numeral pairing used above every section headline.
- * The numeral is the brand's editorial index, set in the mono face.
+ * A filled header bar above a panel group — the reference's `1. DETAILS` /
+ * `2. SUMMARY` device. `accent` marks the one bar per screen that carries
+ * emphasis.
  */
+export function SectionBar({
+  index,
+  children,
+  accent = false,
+  className,
+  id,
+}: {
+  index?: string;
+  children: ReactNode;
+  accent?: boolean;
+  className?: string;
+  id?: string;
+}) {
+  return (
+    <h2
+      id={id}
+      className={cn(
+        "u-bar flex items-center gap-3 px-5 py-3.5 text-lg sm:text-xl",
+        accent && "u-bar-accent",
+        className,
+      )}
+    >
+      {index && <span className="u-numeral font-mono text-sm font-normal">{index}</span>}
+      {children}
+    </h2>
+  );
+}
+
+/** Mono eyebrow above a headline. */
 export function SectionEyebrow({
   index,
   children,
@@ -61,10 +94,10 @@ export function SectionEyebrow({
   className?: string;
 }) {
   return (
-    <p className={cn("flex items-center gap-4", className)}>
-      {index && <span className="u-meta u-numeral text-gold">{index}</span>}
-      <span aria-hidden="true" className="h-px w-10 bg-gold/60" />
-      <span className="u-eyebrow">{children}</span>
+    <p className={cn("u-meta flex items-center gap-3 text-accent", className)}>
+      {index && <span className="u-numeral">{index}</span>}
+      <span aria-hidden="true" className="h-px w-8 bg-accent" />
+      <span>{children}</span>
     </p>
   );
 }

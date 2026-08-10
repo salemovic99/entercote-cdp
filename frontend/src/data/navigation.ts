@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { RouteKey } from "@/i18n/routing";
+import type { SectionKey } from "@/i18n/routing";
 
 /**
  * The navigation model.
@@ -9,7 +9,7 @@ import type { RouteKey } from "@/i18n/routing";
  */
 
 export type NavItem = {
-  key: RouteKey;
+  key: SectionKey;
   label: (dict: Dictionary) => string;
 };
 

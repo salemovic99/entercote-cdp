@@ -15,8 +15,6 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 
 type PageMetaInput = {
   locale: Locale;
-  /** Locale-agnostic path, e.g. `/menu`. Empty string for the homepage. */
-  path?: string;
   title: string;
   description: string;
 };
@@ -26,12 +24,12 @@ type PageMetaInput = {
  * full set of `hreflang` alternates, so each locale points at its own
  * canonical and declares the others as alternates.
  */
-export function buildMetadata({ locale, path = "", title, description }: PageMetaInput): Metadata {
+export function buildMetadata({ locale, title, description }: PageMetaInput): Metadata {
   const dict = getDictionary(locale);
-  const canonical = `${siteUrl}${href(locale, path)}`;
+  const canonical = `${siteUrl}${href(locale)}`;
 
   const languages = Object.fromEntries(
-    locales.map((candidate) => [localeTags[candidate], `${siteUrl}${href(candidate, path)}`]),
+    locales.map((candidate) => [localeTags[candidate], `${siteUrl}${href(candidate)}`]),
   );
 
   return {
@@ -42,7 +40,7 @@ export function buildMetadata({ locale, path = "", title, description }: PageMet
       languages: {
         ...languages,
         // Lets search engines pick when no declared language matches.
-        "x-default": `${siteUrl}${href("en", path)}`,
+        "x-default": `${siteUrl}${href("en")}`,
       },
     },
     openGraph: {
@@ -82,7 +80,7 @@ export function restaurantJsonLd(locale: Locale) {
     alternateName: dict.brand.shortName,
     description: dict.hero.tagline,
     servesCuisine: "French",
-    url: `${siteUrl}${href(locale, "")}`,
+    url: `${siteUrl}${href(locale)}`,
     inLanguage: localeTags[locale],
     logo: `${siteUrl}/brand/logo-gold.png`,
     image: `${siteUrl}/brand/real-sauce.jpg`,

@@ -12,7 +12,7 @@ import { easeCurtain } from "@/lib/motion";
 /**
  * Global route-change curtain.
  *
- * The sequence is: green curtain wipes across → a gold rule sweeps through →
+ * The sequence is: black curtain wipes across → a bordeaux rule sweeps through →
  * the CdP monogram holds → the curtain clears to reveal the new page.
  *
  * It runs on arrival rather than on departure. The App Router unmounts the old
@@ -52,7 +52,7 @@ export function CinematicPageTransition() {
         <motion.div
           key={run.id}
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-green"
+          className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-ink"
           // Enters from the start edge, exits through the end edge, so the
           // page reads as being swept aside in the reading direction.
           initial={{ x: `${-100 * sign}%` }}
@@ -61,9 +61,9 @@ export function CinematicPageTransition() {
           transition={{ duration: 0.62, ease: easeCurtain }}
           onAnimationComplete={() => setRun((previous) => ({ ...previous, visible: false }))}
         >
-          {/* Gold rule sweeping through the curtain. */}
+          {/* Bordeaux rule sweeping through the curtain. */}
           <motion.span
-            className="absolute inset-x-0 top-1/2 h-px bg-gold"
+            className="absolute inset-x-0 top-1/2 h-1 bg-accent"
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
             transition={{ duration: 0.5, ease: easeCurtain, delay: 0.1 }}
@@ -77,7 +77,7 @@ export function CinematicPageTransition() {
             transition={{ duration: 0.45, ease: easeCurtain, delay: 0.12 }}
           >
             <Image
-              src="/brand/symbol-gold.png"
+              src="/brand/symbol-white.png"
               alt=""
               width={300}
               height={376}

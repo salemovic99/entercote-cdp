@@ -5,65 +5,66 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The brand button.
+ * The brutalist button.
  *
- * Restyled at the variant level rather than patched per call site, so nothing
- * downstream ever needs to override it. Three rules define the shape language:
- * zero radius, a real stroke on every variant, and a hover that **inverts**
- * ground and ink rather than tinting them.
- *
- * `solid` and `outline` carry a hard block offset. It falls on the reading-end
- * side automatically — `.u-block` is flipped for RTL in `globals.css`.
+ * Three rules define it: zero radius, a 3px black stroke on every variant, and
+ * a hover that **inverts** ground and ink rather than tinting them. The solid
+ * block shadow is the pressable affordance — it collapses on `:active` while
+ * the button shifts into its own shadow, so a press reads physically.
  */
 const buttonVariants = cva(
   cn(
     "group relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap",
-    "font-sans text-[0.6875rem] font-medium uppercase tracking-[0.22em]",
-    "border-3 transition-[background-color,color,border-color,transform,box-shadow]",
-    "duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)]",
-    "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-gold",
+    "border-3 border-ink font-mono text-xs font-medium uppercase tracking-[0.02em]",
+    "transition-[background-color,color,border-color,transform,box-shadow]",
+    "duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)]",
+    "focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-45",
-    // Arabic sets in its own face and cannot carry the Latin tracking.
-    "[&:lang(ar)]:tracking-normal [&:lang(ar)]:text-xs",
+    // Arabic sets in its own face; the mono face has no Arabic coverage.
+    "[&:lang(ar)]:font-[family-name:var(--font-arabic)] [&:lang(ar)]:normal-case",
   ),
   {
     variants: {
       variant: {
-        /** Green ground, white ink. Inverts to white ground, green ink. */
-        solid: cn(
-          "u-block border-black bg-green text-white",
-          "hover:bg-white hover:text-green focus-visible:bg-white focus-visible:text-green",
-          "active:translate-x-px active:translate-y-px active:shadow-none",
+        /** Primary. Bordeaux ground, white ink; inverts to black on hover. */
+        accent: cn(
+          "u-block bg-accent text-accent-ink",
+          "hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper",
+          "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "rtl:active:-translate-x-[3px]",
         ),
-        /** White ground, green ink. Inverts to green ground, white ink. */
+        /** Secondary. White ground, black ink; inverts to bordeaux on hover. */
         outline: cn(
-          "u-block border-black bg-white text-green",
-          "hover:bg-green hover:text-white focus-visible:bg-green focus-visible:text-white",
-          "active:translate-x-px active:translate-y-px active:shadow-none",
+          "u-block bg-paper text-ink",
+          "hover:bg-accent hover:text-accent-ink focus-visible:bg-accent focus-visible:text-accent-ink",
+          "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "rtl:active:-translate-x-[3px]",
         ),
-        /** For use on green or black grounds. Gold stroke, white ink. */
+        /** Solid black. For the highest-priority action on a light panel. */
+        solid: cn(
+          "u-block bg-ink text-paper",
+          "hover:bg-accent hover:text-accent-ink focus-visible:bg-accent focus-visible:text-accent-ink",
+          "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "rtl:active:-translate-x-[3px]",
+        ),
+        /** For use on a black ground. */
         onDark: cn(
-          "border-gold bg-transparent text-white",
-          "hover:bg-gold hover:text-black focus-visible:bg-gold focus-visible:text-black",
+          "border-paper bg-transparent text-paper",
+          "hover:bg-paper hover:text-ink focus-visible:bg-paper focus-visible:text-ink",
         ),
-        /** Gold ground — reserved for the single primary CTA on a dark ground. */
-        gold: cn(
-          "border-gold bg-gold text-black",
-          "hover:bg-transparent hover:text-gold focus-visible:bg-transparent focus-visible:text-gold",
-        ),
-        /** Rule-only link, for tertiary actions. */
+        /** Rule-only, for tertiary actions. */
         ghost: cn(
-          "border-transparent bg-transparent text-current",
-          "hover:border-b-gold focus-visible:border-b-gold",
+          "border-transparent bg-transparent text-ink",
+          "hover:text-accent focus-visible:text-accent",
         ),
       },
       size: {
         sm: "h-10 px-4",
         md: "h-12 px-6",
-        lg: "h-14 px-8 text-xs",
+        lg: "h-14 px-8 text-sm",
       },
     },
-    defaultVariants: { variant: "solid", size: "md" },
+    defaultVariants: { variant: "accent", size: "md" },
   },
 );
 
@@ -76,9 +77,7 @@ export type ButtonProps = React.ComponentProps<"button"> &
 export function Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {
   const Component = asChild ? Slot : "button";
 
-  return (
-    <Component className={cn(buttonVariants({ variant, size }), className)} {...props} />
-  );
+  return <Component className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }
 
 export { buttonVariants };

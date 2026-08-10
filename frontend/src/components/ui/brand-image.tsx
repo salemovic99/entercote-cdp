@@ -22,10 +22,16 @@ type BrandImageProps = {
   intrinsicRatio?: boolean;
 };
 
+/**
+ * Placeholder grounds. The registry's `tone` values predate the brutalist
+ * retheme, so they are mapped here rather than renamed across every entry:
+ * `green` becomes the bordeaux accent panel, `black` stays black, `cream`
+ * becomes the off-white nested panel.
+ */
 const toneStyles: Record<ImageTone, { surface: string; ink: string; rule: string }> = {
-  green: { surface: "bg-green", ink: "text-gold-200", rule: "border-gold/40" },
-  black: { surface: "bg-black", ink: "text-gold-300", rule: "border-gold/35" },
-  cream: { surface: "bg-gold-100", ink: "text-green", rule: "border-green/25" },
+  green: { surface: "bg-accent", ink: "text-accent-ink", rule: "border-paper/60" },
+  black: { surface: "bg-ink", ink: "text-paper", rule: "border-paper/50" },
+  cream: { surface: "bg-paper-2", ink: "text-ink", rule: "border-ink" },
 };
 
 /**
@@ -72,8 +78,8 @@ export function BrandImage({
 }
 
 /**
- * The placeholder: brand ground, tiled gold lattice, the CdP monogram, and a
- * label naming the photograph that belongs here.
+ * The placeholder: a solid brand ground, the CdP monogram, and a mono label
+ * naming the photograph that belongs here.
  */
 function BrandImageSlot({
   entry,
@@ -98,25 +104,17 @@ function BrandImageSlot({
       role="img"
       aria-label={label}
     >
-      <div className="u-lattice absolute inset-0 opacity-[0.14]" aria-hidden="true" />
-
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6">
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative mark, fixed tiny size, no optimization needed */}
         <img
-          src={entry.tone === "cream" ? "/brand/symbol-gold.png" : "/brand/symbol-white.png"}
+          src={entry.tone === "cream" ? "/brand/symbol-black.png" : "/brand/symbol-white.png"}
           alt=""
           aria-hidden="true"
           width={300}
           height={376}
-          className="h-10 w-auto opacity-60"
+          className="h-10 w-auto opacity-70"
         />
-        <span
-          className={cn(
-            "u-meta border px-3 py-1.5 text-center text-[0.625rem]",
-            tone.ink,
-            tone.rule,
-          )}
-        >
+        <span className={cn("u-meta border-2 px-3 py-1.5 text-center", tone.ink, tone.rule)}>
           {label}
         </span>
       </div>

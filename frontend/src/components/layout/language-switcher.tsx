@@ -59,7 +59,7 @@ export function LanguageSwitcher({
             {layout === "inline" && index > 0 && (
               <span
                 aria-hidden="true"
-                className={cn("mx-2 h-3 w-px", tone === "dark" ? "bg-gold/50" : "bg-green/30")}
+                className={cn("mx-2 h-3 w-px", tone === "dark" ? "bg-paper/50" : "bg-ink")}
               />
             )}
 
@@ -75,11 +75,11 @@ export function LanguageSwitcher({
                 layout === "stacked" && "text-sm",
                 isActive
                   ? tone === "dark"
-                    ? "text-gold"
-                    : "text-green"
+                    ? "text-paper"
+                    : "text-accent"
                   : tone === "dark"
-                    ? "text-white/55 hover:text-white"
-                    : "text-ink-muted hover:text-green",
+                    ? "text-paper/55 hover:text-paper"
+                    : "text-muted hover:text-accent",
               )}
             >
               {layout === "inline" ? localeLabels[locale].short : localeLabels[locale].native}
@@ -87,7 +87,7 @@ export function LanguageSwitcher({
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-0.5 block h-px bg-gold"
+                  className="absolute inset-x-0 -bottom-0.5 block h-0.5 bg-accent"
                 />
               )}
             </Link>

@@ -38,13 +38,21 @@ export function ReserveSection({ locale, dict }: { locale: Locale; dict: Diction
               <SectionBar index="01">{dict.locations.eyebrow}</SectionBar>
 
               <ul className="grid gap-0 sm:grid-cols-2">
-                {locations.map((location, index) => (
+                {locations.map((location) => (
                   <li
                     key={location.id}
-                    className={`border-b-3 border-ink p-6 ${index === 0 ? "sm:border-e-3" : ""}`}
+                    // The second column carries the shared vertical rule, so
+                    // the divider never doubles regardless of how many
+                    // branches there are. `border-s` follows the reading
+                    // direction, so it stays between the columns in Arabic.
+                    className="border-b-3 border-ink p-6 sm:even:border-s-3"
                   >
-                    <h3 className="u-headline text-lg text-ink">{location.name[locale]}</h3>
-                    <p className="u-meta-sm mt-2 text-muted">{location.address[locale]}</p>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="u-headline text-lg text-ink">{location.name[locale]}</h3>
+                      <span className="u-meta u-numeral shrink-0 text-accent">{location.year}</span>
+                    </div>
+                    <p className="u-meta-sm mt-2 text-muted">{location.city[locale]}</p>
+                    <p className="u-meta-sm mt-1 text-muted">{location.address[locale]}</p>
                     <p className="u-meta-sm mt-1 text-muted">{location.hours[locale]}</p>
                   </li>
                 ))}

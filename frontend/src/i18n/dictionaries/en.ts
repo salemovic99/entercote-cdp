@@ -174,16 +174,24 @@ const en = {
   },
 
   locations: {
-    eyebrow: "Locations",
-    title: "Find Entrecôte Café de Paris.",
+    eyebrow: "Our Locations",
+    /** Rendered as `title` + `titleHighlight`, the second word in bordeaux. */
+    title: "Our",
+    titleHighlight: "Branches",
     intro: "Every table is booked ahead. Walk-ins are seated when the floor allows.",
     address: "Address",
     hours: "Opening hours",
     phone: "Phone",
-    directions: "Get directions",
+    year: "Opened",
+    directions: "Get Directions",
+    readMore: "Read More",
+    visitBranch: "Visit Branch",
     reserve: "Reserve here",
     viewAll: "View all locations",
-    mapLabel: "Map",
+    prevBranch: "Previous branch",
+    nextBranch: "Next branch",
+    /** `{number}` is replaced with the branch's position. */
+    goToBranch: "Go to branch {number}",
   },
 
   social: {

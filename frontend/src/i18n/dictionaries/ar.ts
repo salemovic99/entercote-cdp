@@ -170,16 +170,22 @@ const ar = {
   },
 
   locations: {
-    eyebrow: "الفروع",
-    title: "أين تجد أنتروكوت كافيه دو باريس.",
+    eyebrow: "فروعنا",
+    title: "فروعُ",
+    titleHighlight: "أنتروكوت",
     intro: "الطاولات تُحجز مسبقاً، ويُستقبَل الزوار دون حجز متى اتّسعت الصالة.",
     address: "العنوان",
     hours: "ساعات العمل",
     phone: "الهاتف",
+    year: "سنة الافتتاح",
     directions: "الاتجاهات",
+    readMore: "اقرأ المزيد",
+    visitBranch: "زُر الفرع",
     reserve: "احجز هنا",
     viewAll: "عرض جميع الفروع",
-    mapLabel: "الخريطة",
+    prevBranch: "الفرع السابق",
+    nextBranch: "الفرع التالي",
+    goToBranch: "الانتقال إلى الفرع {number}",
   },
 
   social: {

@@ -191,6 +191,7 @@ const ar = {
     social: "تابعنا",
     instagram: "إنستغرام",
     tiktok: "تيك توك",
+    whatsapp: "واتساب",
     rights: "جميع الحقوق محفوظة.",
     backToTop: "العودة إلى الأعلى",
   },

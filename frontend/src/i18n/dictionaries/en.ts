@@ -203,6 +203,7 @@ const en = {
     social: "Social",
     instagram: "Instagram",
     tiktok: "TikTok",
+    whatsapp: "WhatsApp",
     rights: "All rights reserved.",
     backToTop: "Back to top",
   },

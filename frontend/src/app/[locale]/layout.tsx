@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 
 import { LocaleProvider } from "@/components/layout/locale-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { CinematicPageTransition } from "@/components/motion";
 import { dir, isLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -92,12 +94,14 @@ export default async function LocaleLayout({
         </a>
 
         <LocaleProvider locale={locale}>
+          <ScrollProgress />
           <CinematicPageTransition />
           <SiteHeader locale={locale} dict={dict} />
           <main id="main" className="pt-[9.5rem]">
             {children}
           </main>
           <SiteFooter locale={locale} dict={dict} />
+          <WhatsAppButton dict={dict} />
         </LocaleProvider>
       </body>
     </html>

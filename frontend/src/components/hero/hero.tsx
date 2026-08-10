@@ -40,7 +40,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <p className="u-meta text-green">{dict.hero.eyebrow}</p>
 
             <h1 id="hero-heading" className="u-display mt-6 text-[clamp(2.75rem,9vw,6.5rem)]">
-              <span className="block text-ink">{dict.hero.titleLine1}</span>
+              <span className="block text-gold">{dict.hero.titleLine1}</span>
               {/* The single accented word — the reference's one flash of colour. */}
               <span className="block text-green">{dict.hero.titleLine2}</span>
             </h1>

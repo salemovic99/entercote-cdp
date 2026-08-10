@@ -48,7 +48,7 @@ export function Pillars({ locale, dict }: { locale: Locale; dict: Dictionary }) 
           <StaggerItem className="border-b-3 border-e-3 border-ink p-8 sm:p-10">
             <span className="u-chip border-ink bg-ink text-paper">{dict.signature.eyebrow}</span>
 
-            <h2 id="pillars-heading" className="u-display mt-5 text-[clamp(1.875rem,4vw,3rem)] text-ink">
+            <h2 id="pillars-heading" className="u-display mt-5 text-[clamp(1.875rem,4vw,3rem)] text-gold">
               {dict.signature.titleLine1}
               <br />
               <span className="text-green">{dict.signature.titleLine2}</span>

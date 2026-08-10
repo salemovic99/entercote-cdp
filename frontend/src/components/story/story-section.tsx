@@ -34,7 +34,7 @@ export function StorySection({ locale, dict }: { locale: Locale; dict: Dictionar
             </DirectionalReveal>
 
             <DirectionalReveal reverse delay={0.08} className="p-8 sm:p-12">
-              <h3 className="u-display text-[clamp(2rem,5vw,3.75rem)] text-ink">
+              <h3 className="u-display text-[clamp(2rem,5vw,3.75rem)] text-gold">
                 {dict.sauce.titleLine1}
                 <br />
                 <span className="text-green">{dict.sauce.titleLine2}</span>

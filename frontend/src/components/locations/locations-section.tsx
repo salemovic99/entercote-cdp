@@ -27,7 +27,7 @@ export function LocationsSection({ locale, dict }: { locale: Locale; dict: Dicti
             <p className="u-meta text-green">{dict.locations.eyebrow}</p>
             <h2
               id="locations-heading"
-              className="u-display mt-5 text-[clamp(2.25rem,6vw,4.5rem)] text-ink"
+              className="u-display mt-5 text-[clamp(2.25rem,6vw,4.5rem)] text-gold"
             >
               {dict.locations.title}{" "}
               <span className="text-green">{dict.locations.titleHighlight}</span>

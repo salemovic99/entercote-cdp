@@ -29,7 +29,7 @@ export function StorySection({ locale, dict }: { locale: Locale; dict: Dictionar
                 locale={locale}
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="h-full min-h-[20rem] w-full"
-                imageClassName="object-cover grayscale contrast-[1.1]"
+                imageClassName="object-cover"
               />
             </DirectionalReveal>
 

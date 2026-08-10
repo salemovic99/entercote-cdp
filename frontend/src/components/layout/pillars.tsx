@@ -81,7 +81,7 @@ function PanelImage({
         locale={locale}
         sizes="(min-width: 1024px) 33vw, 100vw"
         className="h-full min-h-[22rem] w-full"
-        imageClassName="object-cover grayscale transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.04]"
+        imageClassName="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.04]"
       />
 
       <div className="absolute inset-x-0 bottom-0 border-t-3 border-ink bg-paper p-5">

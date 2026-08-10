@@ -205,7 +205,7 @@ function Stage({
             locale={locale}
             sizes="100vw"
             className="h-full w-full"
-            imageClassName="object-cover grayscale"
+            imageClassName="object-cover"
           />
         </motion.div>
       </motion.div>
@@ -268,7 +268,7 @@ function FireToPlateStatic({ locale, dict }: { locale: Locale; dict: Dictionary 
                   locale={locale}
                   sizes="(min-width: 640px) 50vw, 100vw"
                   className="h-full w-full"
-                  imageClassName="object-cover grayscale"
+                  imageClassName="object-cover"
                 />
               </div>
               <span className="u-meta u-numeral mt-6 block text-gold">{stage.index}</span>

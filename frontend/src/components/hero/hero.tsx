@@ -30,7 +30,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         priority
         sizes="100vw"
         className="absolute inset-0 -z-10 h-full w-full"
-        imageClassName="object-cover object-center grayscale contrast-[1.15]"
+        imageClassName="object-cover object-center"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/35" />
 

@@ -42,7 +42,7 @@ export function ReserveSection({ locale, dict }: { locale: Locale; dict: Diction
             locale={locale}
             sizes="100vw"
             className="aspect-16/9 w-full sm:aspect-21/9"
-            imageClassName="object-cover grayscale contrast-[1.1]"
+            imageClassName="object-cover"
           />
         </div>
       </SectionReveal>

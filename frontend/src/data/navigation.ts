@@ -23,7 +23,7 @@ export const footerNav: readonly NavItem[] = [
   { key: "reservations", label: (d) => d.nav.reservations },
 ] as const;
 
-export type SocialIcon = "instagram" | "tiktok";
+export type SocialIcon = "instagram" | "facebook" | "tiktok";
 
 export type SocialLink = {
   id: string;
@@ -35,5 +35,6 @@ export type SocialLink = {
 
 export const socialLinks: readonly SocialLink[] = [
   { id: "instagram", icon: "instagram", label: (d) => d.footer.instagram, href: "#" },
+  { id: "facebook", icon: "facebook", label: (d) => d.footer.facebook, href: "#" },
   { id: "tiktok", icon: "tiktok", label: (d) => d.footer.tiktok, href: "#" },
 ] as const;

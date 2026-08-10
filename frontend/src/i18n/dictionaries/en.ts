@@ -202,6 +202,7 @@ const en = {
     language: "Language",
     social: "Social",
     instagram: "Instagram",
+    facebook: "Facebook",
     tiktok: "TikTok",
     whatsapp: "WhatsApp",
     rights: "All rights reserved.",

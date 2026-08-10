@@ -1,11 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
-import { footerNav } from "@/data/navigation";
+import { socialLinks } from "@/data/navigation";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { sectionHref } from "@/i18n/routing";
 
 type SiteFooterProps = {
   locale: Locale;
@@ -24,7 +22,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
   return (
     <footer className="border-t-3 border-ink bg-paper">
       <div className="mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-6 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <Image
               src={locale === "ar" ? "/brand/logo-black-ar.png" : "/brand/logo-black.png"}
@@ -33,29 +31,28 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
               height={locale === "ar" ? 357 : 376}
               className="h-11 w-auto"
             />
-            
             <p className="u-meta-sm mt-2 text-muted">
               {dict.brand.heritage} {"//"} {dict.brand.origin}
             </p>
           </div>
 
-          <nav aria-label={dict.footer.navigate}>
-            <h2 className="u-meta mb-4 text-green">{dict.footer.navigate}</h2>
+          <nav aria-label={dict.footer.social}>
+            <h2 className="u-meta mb-4 text-green">{dict.footer.social}</h2>
             <ul className="space-y-2.5">
-              {footerNav.map((item) => (
-                <li key={item.key}>
-                  <Link
-                    href={sectionHref(locale, item.key)}
+              {socialLinks.map((social) => (
+                <li key={social.id}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
                     className="u-meta-sm text-ink transition-colors duration-150 hover:text-green focus-visible:text-green"
                   >
-                    {item.label(dict)}
-                  </Link>
+                    {social.label(dict)}
+                  </a>
                 </li>
               ))}
             </ul>
           </nav>
-
-          
 
           <div>
             <h2 className="u-meta mb-4 text-green">{dict.footer.language}</h2>

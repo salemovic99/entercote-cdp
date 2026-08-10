@@ -1,6 +1,6 @@
 import { Phone } from "lucide-react";
 
-import { InstagramIcon, TikTokIcon } from "@/components/ui/brand-icons";
+import { FacebookIcon, InstagramIcon, TikTokIcon } from "@/components/ui/brand-icons";
 import { unifiedPhone } from "@/data/contact";
 import { socialLinks, type SocialIcon } from "@/data/navigation";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -18,6 +18,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 const socialIcons: Record<SocialIcon, typeof InstagramIcon> = {
   instagram: InstagramIcon,
+  facebook: FacebookIcon,
   tiktok: TikTokIcon,
 };
 

@@ -190,6 +190,7 @@ const ar = {
     language: "اللغة",
     social: "تابعنا",
     instagram: "إنستغرام",
+    facebook: "فيسبوك",
     tiktok: "تيك توك",
     whatsapp: "واتساب",
     rights: "جميع الحقوق محفوظة.",

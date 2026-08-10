@@ -29,7 +29,7 @@ type SiteHeaderProps = {
  * switcher inside it is interactive.
  */
 export function SiteHeader({ locale, dict }: SiteHeaderProps) {
-  const wordmark = locale === "ar" ? "/brand/logo-black-ar.png" : "/brand/logo-black.png";
+  const wordmark = locale === "ar" ? "/brand/logo-gold-ar.png" : "/brand/logo-gold.png";
 
   return (
     <div className="fixed inset-x-0 top-0 z-50">

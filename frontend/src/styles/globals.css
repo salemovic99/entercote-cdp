@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   ENTRECÔTE CAFÉ DE PARIS — Design tokens
+   Ported from the Brand Guideline Vol.04 (colors_and_type.css).
+
+   Design language: editorial brutalism in Brunswick Green + Satin Gold.
+   Structure (0 radius, heavy rules, zero-gutter tiling, hard block offsets,
+   inversion hovers) comes from the Stitch reference; every colour comes from
+   the brand guideline. Bordeaux, brand greys and gradients are excluded.
+   ============================================================================ */
+
+@theme {
+  /* ---- PRIMARY PALETTE ---------------------------------------------------
+     Green is dominant; gold is the accent. Black must stay PURE — never
+     tinted to #111 / #121212 / #1a1a1a for the brand black. */
+  --color-green: #00594f; /* Brunswick Green — PANTONE 129-16 C */
+  --color-gold: #bb9d5a; /* Satin Gold     — PANTONE 12-5 C   */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* ---- GREEN SCALE ------------------------------------------------------- */
+  --color-green-900: #001614;
+  --color-green-800: #002d28;
+  --color-green-700: #00413a;
+  --color-green-500: #337a72;
+  --color-green-400: #669b95;
+  --color-green-300: #99bdb9;
+  --color-green-200: #ccdedc;
+  --color-green-100: #e6efee;
+
+  /* ---- GOLD SCALE -------------------------------------------------------- */
+  --color-gold-900: #2f2717;
+  --color-gold-800: #5e4f2d;
+  --color-gold-700: #8c7644;
+  --color-gold-400: #c9b07b;
+  --color-gold-300: #d6c49c;
+  --color-gold-200: #e4d8bd;
+  --color-gold-100: #f1ebde; /* warm cream ground — the brand's off-white */
+
+  /* ---- SEMANTIC ----------------------------------------------------------
+     Deliberately thin. Surfaces are chosen per section, not by a global
+     light/dark theme — the page walks white → cream → green → black. */
+  --color-ink: #000000; /* body text on light grounds */
+  --color-ink-muted: #4c4a44; /* secondary body on light  */
+  --color-rule: #000000; /* 3px structural strokes   */
+  --color-rule-hair: rgba(187, 157, 90, 0.38); /* 1px gold hairlines */
+
+  /* ---- TYPEFACES ---------------------------------------------------------
+     --font-display  Cormorant Garamond — cinematic headlines ONLY
+     --font-sans     Montserrat — brand voice (Gotham substitute)
+     --font-mono     JetBrains Mono — technical metadata only, never Arabic
+     --font-arabic / --font-arabic-display — Arabic body / display */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-montserrat), "Gotham", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+  --font-arabic: var(--font-plex-arabic), "Noto Sans Arabic", sans-serif;
+  --font-arabic-display: var(--font-kufi-arabic), "Noto Kufi Arabic", sans-serif;
+
+  /* ---- TRACKING / LEADING (Latin) ---------------------------------------- */
+  --tracking-tight: -0.03em; /* brand headline tracking */
+  --tracking-eyebrow: 0.22em; /* eyebrow / overline      */
+
+  /* ---- STRUCTURE ---------------------------------------------------------- */
+  --radius-none: 0px;
+  --spacing-rule: 3px;
+
+  /* ---- MOTION ------------------------------------------------------------- */
+  --ease-brand: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* ---- PATTERN ------------------------------------------------------------ */
+  --pattern-size: 132px;
+}
+
+/* ============================================================================
+   BASE
+   ============================================================================ */
+
+@layer base {
+  * {
+    /* The shape language is strictly sharp. No exceptions, anywhere. */
+    border-radius: 0;
+    min-width: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 300; /* Gotham Light — brand body weight */
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* ---- ARABIC ------------------------------------------------------------
+     Arabic is not the Latin stack with a different font dropped in. It gets
+     its own family, its own leading and neutral tracking — Latin tracking
+     values (especially the -0.03em headline tracking and the 0.22em eyebrow
+     tracking) actively damage Arabic letterforms and joins. */
+  :lang(ar) body,
+  :lang(ar) {
+    font-family: var(--font-arabic);
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0;
+  }
+
+  :lang(ar) h1,
+  :lang(ar) h2,
+  :lang(ar) h3,
+  :lang(ar) h4 {
+    font-family: var(--font-arabic-display);
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  /* Arabic never sets in the mono face — it has no Arabic coverage. Technical
+     labels fall back to the Arabic sans at reduced tracking instead. */
+  :lang(ar) .font-mono,
+  :lang(ar) .u-meta {
+    font-family: var(--font-arabic);
+    letter-spacing: 0.04em;
+  }
+
+  /* Latin numerals inside Arabic copy stay in the mono face, so index
+     numbers, prices and hours keep their engineered look in both locales. */
+  :lang(ar) .u-numeral {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+  }
+
+  /* ---- FOCUS -------------------------------------------------------------
+     One visible gold ring, everywhere, offset so it reads against both the
+     green and the black grounds. */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-black);
+  }
+}
+
+/* ============================================================================
+   BRAND UTILITIES
+   ============================================================================ */
+
+@layer components {
+  /* Eyebrow / overline — wide-tracked uppercase gold label. */
+  .u-eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  :lang(ar) .u-eyebrow {
+    font-family: var(--font-arabic);
+    letter-spacing: 0.08em;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  /* Technical metadata — index numerals, prices, hours, step counters. */
+  .u-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Cinematic display headline. Only the hero and section super-headlines. */
+  .u-display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: var(--tracking-tight);
+    line-height: 0.92;
+  }
+
+  :lang(ar) .u-display {
+    font-family: var(--font-arabic-display);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  /* Zero-gutter tiling: adjacent panels overlap by one rule so a shared edge
+     reads as a single stroke rather than a doubled 6px band. */
+  .u-tile {
+    border: var(--spacing-rule) solid var(--color-rule);
+    margin-inline-end: calc(var(--spacing-rule) * -1);
+    margin-block-end: calc(var(--spacing-rule) * -1);
+  }
+
+  /* Hard block offset — solid, never blurred. */
+  .u-block {
+    box-shadow: 4px 4px 0 0 var(--color-black);
+  }
+
+  /* In RTL the offset must fall on the other side, or the whole grid reads
+     as lit from the wrong direction. */
+  [dir="rtl"] .u-block {
+    box-shadow: -4px 4px 0 0 var(--color-black);
+  }
+
+  /* The gold lattice, tiled from the brand pattern asset. */
+  .u-lattice {
+    background-image: url("/brand/pattern-gold.png");
+    background-repeat: repeat;
+    background-size: var(--pattern-size) auto;
+  }
+}
+
+/* ============================================================================
+   OVERLAY ANIMATIONS
+
+   Written directly rather than pulled from an animation plugin: the Radix
+   overlays are the only things that need enter/exit keyframes, and hand-rolling
+   them keeps the direction-aware slide honest — the panel enters from the
+   reading-end edge in both scripts, driven by `[dir]` rather than by a
+   physical `from-right` class.
+   ============================================================================ */
+
+@keyframes brand-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes brand-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes brand-slide-in-end {
+  from {
+    transform: translateX(var(--brand-slide-from));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes brand-slide-out-end {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--brand-slide-from));
+  }
+}
+
+@keyframes brand-slide-in-y {
+  from {
+    transform: translateY(var(--brand-slide-from));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes brand-slide-out-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--brand-slide-from));
+  }
+}
+
+@layer components {
+  .brand-overlay[data-state="open"] {
+    animation: brand-fade-in 260ms var(--ease-brand) both;
+  }
+
+  .brand-overlay[data-state="closed"] {
+    animation: brand-fade-out 200ms var(--ease-brand) both;
+  }
+
+  /* Anchored to the inline-end edge: right in LTR, left in RTL. The sign of
+     the offset flips with direction so the panel always enters from the edge
+     it is docked to. */
+  .brand-panel-inline {
+    --brand-slide-from: 100%;
+  }
+
+  [dir="rtl"] .brand-panel-inline {
+    --brand-slide-from: -100%;
+  }
+
+  .brand-panel-inline-start {
+    --brand-slide-from: -100%;
+  }
+
+  [dir="rtl"] .brand-panel-inline-start {
+    --brand-slide-from: 100%;
+  }
+
+  .brand-panel-inline[data-state="open"],
+  .brand-panel-inline-start[data-state="open"] {
+    animation: brand-slide-in-end 420ms var(--ease-brand) both;
+  }
+
+  .brand-panel-inline[data-state="closed"],
+  .brand-panel-inline-start[data-state="closed"] {
+    animation: brand-slide-out-end 320ms var(--ease-brand) both;
+  }
+
+  .brand-panel-top {
+    --brand-slide-from: -100%;
+  }
+
+  .brand-panel-bottom {
+    --brand-slide-from: 100%;
+  }
+
+  .brand-panel-top[data-state="open"],
+  .brand-panel-bottom[data-state="open"] {
+    animation: brand-slide-in-y 420ms var(--ease-brand) both;
+  }
+
+  .brand-panel-top[data-state="closed"],
+  .brand-panel-bottom[data-state="closed"] {
+    animation: brand-slide-out-y 320ms var(--ease-brand) both;
+  }
+
+  /* Dialogs scale up from centre rather than sliding. */
+  .brand-dialog[data-state="open"] {
+    animation: brand-fade-in 300ms var(--ease-brand) both;
+  }
+
+  .brand-dialog[data-state="closed"] {
+    animation: brand-fade-out 200ms var(--ease-brand) both;
+  }
+}
+
+/* ============================================================================
+   REDUCED MOTION
+   Parallax, curtains and cursor effects are gated in JS via useReducedMotion;
+   this is the CSS backstop for anything declarative.
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbars on the horizontal storytelling rails without losing the
+   ability to scroll them by keyboard or trackpad. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

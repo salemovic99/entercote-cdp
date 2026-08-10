@@ -1,0 +1,255 @@
+"use client";
+
+import { motion, useTransform, type MotionValue } from "motion/react";
+
+import { ScrollStory } from "@/components/motion";
+import { BrandImage } from "@/components/ui/brand-image";
+import type { ImageKey } from "@/data/images";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { cn } from "@/lib/utils";
+
+const stageImages: readonly ImageKey[] = ["fireCut", "fireFlame", "fireSauce", "firePlate"];
+
+/**
+ * From fire to plate — the pinned cinematic scroll section.
+ *
+ * The section is pinned for four viewports. Each stage owns a slice of the
+ * scroll range and crossfades in by animating `clip-path`, `scale` and
+ * `opacity` only, so the whole sequence stays on the compositor.
+ *
+ * Under reduced motion `ScrollStory` drops the pin entirely and the stages
+ * render as a plain vertical sequence — see the fallback below.
+ */
+export function FireToPlate({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const reduced = useReducedMotion();
+  const stages = dict.fireToPlate.stages;
+
+  if (reduced) {
+    return <FireToPlateStatic locale={locale} dict={dict} />;
+  }
+
+  return (
+    <section aria-labelledby="fire-heading" className="bg-black text-white">
+      {/* The pinned frame is decorative motion around content that is also
+          announced statically below, so the heading lives outside the pin. */}
+      <div className="mx-auto w-full max-w-[1600px] px-5 pt-24 sm:px-8">
+        <p className="flex items-center gap-4">
+          <span className="u-meta u-numeral text-gold">03</span>
+          <span aria-hidden="true" className="h-px w-10 bg-gold/60" />
+          <span className="u-eyebrow">{dict.fireToPlate.eyebrow}</span>
+        </p>
+        <h2 id="fire-heading" className="u-display mt-6 text-[clamp(2.5rem,6.5vw,5rem)]">
+          {dict.fireToPlate.title}
+        </h2>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-white/65">
+          {dict.fireToPlate.intro}
+        </p>
+      </div>
+
+      <ScrollStory stages={stages.length} className="mt-16">
+        {({ progress, activeIndex, total }) => (
+          <div className="relative h-full w-full">
+            {stages.map((stage, index) => (
+              <Stage
+                key={stage.index}
+                index={index}
+                total={total}
+                progress={progress}
+                image={stageImages[index]}
+                locale={locale}
+                stage={stage}
+              />
+            ))}
+
+            <ProgressRail
+              progress={progress}
+              current={stages[activeIndex]?.index ?? stages[0].index}
+              total={total}
+            />
+          </div>
+        )}
+      </ScrollStory>
+
+      {/*
+        The animated stages are decorative duplicates driven by scroll position,
+        so they are hidden from assistive technology. This is the accessible
+        equivalent: the same four stages as real, readable content that does not
+        depend on scrolling the pin.
+      */}
+      <ol className="sr-only">
+        {stages.map((stage) => (
+          <li key={stage.index}>
+            <h3>
+              {stage.index} {stage.title}
+            </h3>
+            <p>{stage.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/**
+ * Stage counter and gold progress rail.
+ *
+ * A component rather than an inline hook call: `useTransform` must not be
+ * invoked from inside `ScrollStory`'s render prop, where it would register a
+ * hook against the wrong component.
+ */
+function ProgressRail({
+  progress,
+  current,
+  total,
+}: {
+  progress: MotionValue<number>;
+  current: string;
+  total: number;
+}) {
+  const width = useTransform(progress, [0, 1], ["0%", "100%"]);
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
+      <div className="mx-auto flex w-full max-w-[1600px] items-center gap-5 px-5 pb-8 sm:px-8">
+        <span className="u-meta u-numeral text-gold">{current}</span>
+        <span className="relative h-px flex-1 bg-white/25">
+          <motion.span className="absolute inset-y-0 start-0 block bg-gold" style={{ width }} />
+        </span>
+        <span className="u-meta u-numeral text-white/50">{String(total).padStart(2, "0")}</span>
+      </div>
+    </div>
+  );
+}
+
+function Stage({
+  index,
+  total,
+  progress,
+  image,
+  locale,
+  stage,
+}: {
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  image: ImageKey;
+  locale: Locale;
+  stage: Dictionary["fireToPlate"]["stages"][number];
+}) {
+  const span = 1 / total;
+  const start = index * span;
+  const end = start + span;
+
+  // Each stage fades and wipes through its own slice, overlapping slightly at
+  // the boundaries so there is never an empty frame between stages.
+  const opacity = useTransform(
+    progress,
+    [start - span * 0.35, start + span * 0.12, end - span * 0.12, end + span * 0.35],
+    [0, 1, 1, 0],
+  );
+
+  const scale = useTransform(progress, [start - span, end + span], [1.14, 1]);
+
+  const clip = useTransform(
+    progress,
+    [start - span * 0.35, start + span * 0.15],
+    ["inset(18% 0% 18% 0%)", "inset(0% 0% 0% 0%)"],
+  );
+
+  const textY = useTransform(
+    progress,
+    [start - span * 0.3, start + span * 0.2],
+    [48, 0],
+  );
+
+  return (
+    <motion.div
+      className="absolute inset-0"
+      style={{ opacity }}
+      // Only the active stage should be reachable / announced.
+      aria-hidden={true}
+    >
+      <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
+        <motion.div className="h-full w-full" style={{ scale }}>
+          <BrandImage
+            imageKey={image}
+            locale={locale}
+            sizes="100vw"
+            className="h-full w-full"
+            imageClassName="object-cover"
+          />
+        </motion.div>
+      </motion.div>
+
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.35)_45%,rgba(0,0,0,0.15)_100%)]"
+      />
+
+      <div className="absolute inset-0 flex items-end">
+        <motion.div
+          className="mx-auto w-full max-w-[1600px] px-5 pb-24 sm:px-8 sm:pb-28"
+          style={{ y: textY }}
+        >
+          <span className="u-meta u-numeral text-gold">{stage.index}</span>
+          <h3 className="u-display mt-4 text-[clamp(2.25rem,7vw,5.5rem)] text-white">
+            {stage.title}
+          </h3>
+          <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">
+            {stage.body}
+          </p>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+/**
+ * Reduced-motion and screen-reader path: the same four stages as a plain
+ * sequence, with no pinning and no scroll-driven transforms.
+ */
+function FireToPlateStatic({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  return (
+    <section aria-labelledby="fire-heading" className="bg-black py-24 text-white sm:py-32">
+      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+        <p className="flex items-center gap-4">
+          <span className="u-meta u-numeral text-gold">03</span>
+          <span aria-hidden="true" className="h-px w-10 bg-gold/60" />
+          <span className="u-eyebrow">{dict.fireToPlate.eyebrow}</span>
+        </p>
+        <h2 id="fire-heading" className="u-display mt-6 text-[clamp(2.5rem,6.5vw,5rem)]">
+          {dict.fireToPlate.title}
+        </h2>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-white/65">
+          {dict.fireToPlate.intro}
+        </p>
+
+        <ol className="mt-16 grid gap-0 sm:grid-cols-2">
+          {dict.fireToPlate.stages.map((stage, index) => (
+            <li
+              key={stage.index}
+              className={cn(
+                "border-b border-gold/30 py-10",
+                "sm:odd:border-e sm:odd:pe-10 sm:even:ps-10",
+              )}
+            >
+              <div className="aspect-16/10">
+                <BrandImage
+                  imageKey={stageImages[index]}
+                  locale={locale}
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="h-full w-full"
+                />
+              </div>
+              <span className="u-meta u-numeral mt-6 block text-gold">{stage.index}</span>
+              <h3 className="u-display mt-3 text-3xl">{stage.title}</h3>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">{stage.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

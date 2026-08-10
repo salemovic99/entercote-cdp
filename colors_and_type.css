@@ -1,0 +1,164 @@
+/* ============================================================================
+   ENTRECÔTE CAFÉ DE PARIS — Color & Type Foundations
+   Brand Guideline Vol.04 / v4.0 (Aug 2023)
+   ----------------------------------------------------------------------------
+   FONT NOTE: The brand's Latin typeface is GOTHAM (Light / Book / Bold), a
+   proprietary geometric sans (Hoefler&Co). Gotham is not freely embeddable, so
+   this system substitutes MONTSERRAT (Google Fonts) — the closest open
+   geometric grotesque. Swap the @import + --font-sans for licensed Gotham
+   webfonts in production. See README "Font substitution" note.
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* ---- TYPEFACES -------------------------------------------------------- */
+  --font-sans: 'Montserrat', 'Gotham', 'Helvetica Neue', Arial, sans-serif; /* Gotham substitute */
+  --font-display: var(--font-sans);   /* super-headlines / headlines */
+  --font-body: var(--font-sans);      /* body copy */
+
+  /* Brand weights mapped to Gotham nomenclature */
+  --w-light: 300;   /* @kind font */ /* Gotham Light  — body copy */
+  --w-book: 400;    /* @kind font */ /* Gotham Book   — super-headlines, default text */
+  --w-medium: 500;  /* @kind font */ /* eyebrows, UI labels */
+  --w-bold: 700;    /* @kind font */ /* Gotham Bold   — headlines */
+
+  /* ---- PRIMARY PALETTE -------------------------------------------------- */
+  /* The two hero colors. Green is dominant; gold is the accent. */
+  --green: #00594f;          /* Brunswick Green — PANTONE 129-16 C */
+  --gold:  #bb9d5a;          /* Satin Gold      — PANTONE 12-5 C   */
+  --white: #ffffff;
+  --black: #000000;          /* must stay PURE black, never mixed/overprinted */
+
+  /* ---- GREEN SCALE (tints & shades of Brunswick) ------------------------ */
+  --green-900: #001614;
+  --green-800: #002d28;
+  --green-700: #00413a;
+  --green:     #00594f;      /* base */
+  --green-500: #337a72;
+  --green-400: #669b95;
+  --green-300: #99bdb9;
+  --green-200: #ccdedc;
+  --green-100: #e6efee;
+
+  /* ---- GOLD SCALE (tints & shades of Satin) ----------------------------- */
+  --gold-900: #2f2717;
+  --gold-800: #5e4f2d;
+  --gold-700: #8c7644;
+  --gold:     #bb9d5a;       /* base */
+  --gold-400: #c9b07b;
+  --gold-300: #d6c49c;
+  --gold-200: #e4d8bd;
+  --gold-100: #f1ebde;       /* warm "cream" ground — used as off-white */
+
+  /* ---- SECONDARY PALETTE ------------------------------------------------ */
+  /* Tonal accents for infographics / segmentation only — NOT for core brand
+     surfaces. Use sparingly; green + gold always lead. */
+  --china-rose:   #af688a;
+  --pomb-power:   #766b8d;
+  --melon:        #efaba2;
+  --mint:         #62b798;
+
+  /* ---- SEMANTIC SURFACES ------------------------------------------------ */
+  --bg:            var(--white);
+  --bg-cream:      var(--gold-100);   /* warm secondary ground */
+  --bg-green:      var(--green);      /* hero / immersive panels */
+  --bg-green-deep: var(--green-900);
+
+  --surface:       var(--white);
+  --surface-cream: var(--gold-100);
+  --line:          #e7e2d6;           /* hairline on cream/white */
+  --line-strong:   var(--gold-300);
+
+  /* ---- SEMANTIC TEXT ---------------------------------------------------- */
+  --fg:            #1a1a1a;           /* near-pure black body text */
+  --fg-muted:      #6b6b63;           /* secondary body on light */
+  --fg-on-green:   var(--white);      /* text on green */
+  --fg-on-green-2: var(--gold-200);   /* secondary text on green */
+  --fg-on-gold:    var(--white);      /* text on gold */
+  --accent:        var(--gold);       /* gold accent / eyebrows */
+  --accent-ink:    var(--green);      /* green for headings on light */
+
+  /* ---- TYPE SCALE (px @ desktop) ---------------------------------------- */
+  --fs-display: 92px;   /* super-headline e.g. "Discover" */
+  --fs-h1: 56px;
+  --fs-h2: 40px;
+  --fs-h3: 28px;
+  --fs-h4: 22px;
+  --fs-eyebrow: 15px;   /* small gold label above headings */
+  --fs-body-lg: 20px;
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-caption: 12px;
+
+  /* Brand tracking: headlines -5 (≈ -0.03em), body 0, eyebrows wide */
+  --track-tight: -0.03em;
+  --track-body: 0;          /* @kind font */ /* body letter-spacing (neutral) */
+  --track-wide: 0.22em;     /* eyebrow / overline letterspacing */
+  --leading-tight: 1.0;     /* 100% leading on headlines (brand spec) */
+  --leading-body: 1.65;
+
+  /* ---- RADII (restrained; the brand is classic, not bubbly) ------------- */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  /* ---- SHADOWS / ELEVATION (soft, warm, low) ---------------------------- */
+  --shadow-sm: 0 1px 2px rgba(0, 40, 35, 0.06);
+  --shadow-md: 0 6px 20px rgba(0, 40, 35, 0.10);
+  --shadow-lg: 0 18px 50px rgba(0, 40, 35, 0.16);
+  --shadow-gold: 0 10px 30px rgba(140, 118, 68, 0.22);
+
+  /* ---- SPACING (8pt base) ----------------------------------------------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --sp-9: 96px; --sp-10: 128px;
+
+  /* ---- MOTION ----------------------------------------------------------- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);   /* @kind other */ /* gentle, refined ease-out */
+  --dur: 360ms;                                /* @kind other */ /* default transition duration */
+
+  /* ---- PATTERN ---------------------------------------------------------- */
+  --pattern-size: 132px;   /* recommended repeat size for the lattice tiles */
+}
+
+/* ============================================================================
+   SEMANTIC TYPOGRAPHY CLASSES
+   Brand rule: super-headlines & headlines are set in sentence/lowercase,
+   tight tracking, 100% leading. Body copy is Gotham Light.
+   ============================================================================ */
+
+.e-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: var(--w-medium);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.e-display {
+  font-family: var(--font-display);
+  font-weight: var(--w-book);            /* Gotham Book */
+  font-size: var(--fs-display);
+  letter-spacing: var(--track-tight);
+  line-height: var(--leading-tight);
+  color: var(--accent-ink);
+}
+
+.e-h1 { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--fs-h1); letter-spacing: var(--track-tight); line-height: 1.04; color: var(--accent-ink); }
+.e-h2 { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--fs-h2); letter-spacing: var(--track-tight); line-height: 1.08; color: var(--accent-ink); }
+.e-h3 { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--fs-h3); letter-spacing: var(--track-tight); line-height: 1.12; color: var(--accent-ink); }
+.e-h4 { font-family: var(--font-display); font-weight: var(--w-medium); font-size: var(--fs-h4); letter-spacing: -0.01em; line-height: 1.2; color: var(--accent-ink); }
+
+.e-body-lg { font-family: var(--font-body); font-weight: var(--w-light); font-size: var(--fs-body-lg); line-height: var(--leading-body); color: var(--fg); }
+.e-body    { font-family: var(--font-body); font-weight: var(--w-light); font-size: var(--fs-body);    line-height: var(--leading-body); color: var(--fg); }
+.e-small   { font-family: var(--font-body); font-weight: var(--w-light); font-size: var(--fs-small);   line-height: 1.5; color: var(--fg-muted); }
+.e-caption { font-family: var(--font-body); font-weight: var(--w-medium); font-size: var(--fs-caption); letter-spacing: 0.04em; color: var(--fg-muted); }
+
+/* On-green inversions */
+.on-green .e-display, .on-green .e-h1, .on-green .e-h2, .on-green .e-h3, .on-green .e-h4 { color: var(--white); }
+.on-green .e-body-lg, .on-green .e-body { color: var(--gold-200); }
+.on-green .e-eyebrow { color: var(--gold); }

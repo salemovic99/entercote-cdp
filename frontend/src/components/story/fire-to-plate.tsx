@@ -13,6 +13,13 @@ import { cn } from "@/lib/utils";
 const stageImages: readonly ImageKey[] = ["fireCut", "fireFlame", "fireSauce", "firePlate"];
 
 /**
+ * Keeps a scroll-progress stop inside the only range scroll can actually
+ * produce. See the note in `Stage` — an out-of-range stop is not a harmless
+ * overshoot here, it is an invalid WAAPI keyframe offset.
+ */
+const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
+
+/**
  * From fire to plate — the pinned cinematic scroll section.
  *
  * The section is pinned for four viewports. Each stage owns a slice of the
@@ -142,25 +149,45 @@ function Stage({
   const start = index * span;
   const end = start + span;
 
+  const isFirst = index === 0;
+  const isLast = index === total - 1;
+
   // Each stage fades and wipes through its own slice, overlapping slightly at
   // the boundaries so there is never an empty frame between stages.
+  //
+  // Every input range is clamped into [0, 1]. Motion compiles a scroll-linked
+  // value into a native scroll-driven WAAPI animation, and the input range
+  // becomes the keyframe offsets — which the browser rejects outright if any
+  // offset falls outside [0, 1] or out of order. Scroll progress never leaves
+  // [0, 1] anyway, so the out-of-range stops were unreachable as animation and
+  // did nothing but throw. The first and last stages instead hold their edge
+  // opacity, which is what the overshoot was reaching for.
   const opacity = useTransform(
     progress,
-    [start - span * 0.35, start + span * 0.12, end - span * 0.12, end + span * 0.35],
-    [0, 1, 1, 0],
+    [
+      clamp01(start - span * 0.35),
+      clamp01(start + span * 0.12),
+      clamp01(end - span * 0.12),
+      clamp01(end + span * 0.35),
+    ],
+    [isFirst ? 1 : 0, 1, 1, isLast ? 1 : 0],
   );
 
-  const scale = useTransform(progress, [start - span, end + span], [1.14, 1]);
+  const scale = useTransform(
+    progress,
+    [clamp01(start - span), clamp01(end + span)],
+    [1.14, 1],
+  );
 
   const clip = useTransform(
     progress,
-    [start - span * 0.35, start + span * 0.15],
+    [clamp01(start - span * 0.35), clamp01(start + span * 0.15)],
     ["inset(18% 0% 18% 0%)", "inset(0% 0% 0% 0%)"],
   );
 
   const textY = useTransform(
     progress,
-    [start - span * 0.3, start + span * 0.2],
+    [clamp01(start - span * 0.3), clamp01(start + span * 0.2)],
     [48, 0],
   );
 

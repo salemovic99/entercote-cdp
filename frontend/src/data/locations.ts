@@ -1,4 +1,3 @@
-import type { ImageKey } from "./images";
 import type { LocalizedText } from "./types";
 
 /**
@@ -18,7 +17,6 @@ export type Location = {
   address: LocalizedText;
   phone: LocalizedText;
   hours: LocalizedText;
-  image: ImageKey;
   /** `null` until a real map link exists — the CTA is hidden while null. */
   mapUrl: string | null;
   directionsUrl: string | null;
@@ -32,7 +30,6 @@ export const locations: readonly Location[] = [
     address: { en: "[ADDRESS]", ar: "[العنوان]" },
     phone: { en: "[PHONE]", ar: "[الهاتف]" },
     hours: { en: "[OPENING HOURS]", ar: "[ساعات العمل]" },
-    image: "locationMap",
     mapUrl: null,
     directionsUrl: null,
   },
@@ -43,7 +40,6 @@ export const locations: readonly Location[] = [
     address: { en: "[ADDRESS]", ar: "[العنوان]" },
     phone: { en: "[PHONE]", ar: "[الهاتف]" },
     hours: { en: "[OPENING HOURS]", ar: "[ساعات العمل]" },
-    image: "locationMap",
     mapUrl: null,
     directionsUrl: null,
   },

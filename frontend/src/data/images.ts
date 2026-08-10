@@ -107,21 +107,6 @@ export const images = {
   experienceDinner: slot("The perfect dinner", "العشاء المثالي", "black", 1600, 1100),
   experienceGroup: slot("Group dining", "جلسات المجموعات", "cream", 1600, 1100),
 
-  btsFire: slot("Fire", "النار", "black", 900, 1200),
-  btsSteak: slot("Steak", "اللحم", "green", 1200, 900),
-  btsSauce: slot("Sauce", "الصلصة", "cream", 900, 1200),
-  btsPlating: slot("Plating", "التقديم", "black", 1200, 900),
-  btsDiningRoom: slot("Dining room", "الصالة", "green", 1400, 900),
-  btsTable: slot("Table", "الطاولة", "cream", 900, 1200),
-
-  galleryOne: slot("Steak", "اللحم", "black", 900, 1100),
-  galleryTwo: slot("Sauce", "الصلصة", "green", 900, 700),
-  galleryThree: slot("Frites", "البطاطس", "cream", 900, 900),
-  galleryFour: slot("Interior", "الديكور الداخلي", "green", 900, 1200),
-  galleryFive: slot("The table", "الطاولة", "black", 900, 800),
-  gallerySix: slot("Atmosphere", "الأجواء", "cream", 900, 1000),
-
-  locationMap: slot("Map", "الخريطة", "green", 1200, 800),
   menuCategory: slot("Menu", "القائمة", "black", 1000, 1250),
 } as const satisfies Record<string, ImageEntry>;
 

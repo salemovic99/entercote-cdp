@@ -1,7 +1,7 @@
 import { Section, SectionBar } from "@/components/layout/section";
 import { SectionReveal, StaggerContainer, StaggerItem } from "@/components/motion";
 import { BrandImage } from "@/components/ui/brand-image";
-import { behindTheScenes, experiences } from "@/data/experiences";
+import { experiences } from "@/data/experiences";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { sectionId } from "@/i18n/routing";
@@ -73,44 +73,6 @@ export function ExperienceSection({ locale, dict }: { locale: Locale; dict: Dict
         </StaggerContainer>
       </div>
 
-      {/* Behind the scenes — a mono-labelled strip of frames. */}
-      <SectionReveal className="mt-6">
-        <div className="u-box overflow-hidden">
-          <div className="flex items-center justify-between gap-4 border-b-3 border-ink px-5 py-3">
-            <span className="u-meta text-ink">{dict.behindTheScenes.eyebrow}</span>
-            <span className="u-meta-sm text-muted">{dict.behindTheScenes.title}</span>
-          </div>
-
-          <ul
-            className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto"
-            tabIndex={0}
-            aria-label={dict.behindTheScenes.title}
-          >
-            {behindTheScenes.map((frame, index) => (
-              <li
-                key={frame.id}
-                className="w-[62vw] shrink-0 snap-start border-e-3 border-ink last:border-e-0 sm:w-[22rem]"
-              >
-                <BrandImage
-                  imageKey={frame.image}
-                  locale={locale}
-                  sizes="(min-width: 640px) 22rem, 62vw"
-                  className="aspect-4/3 w-full"
-                  imageClassName="object-cover grayscale"
-                />
-                <div className="flex items-baseline gap-3 border-t-3 border-ink px-4 py-3">
-                  <span className="u-meta u-numeral text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="u-meta text-ink">
-                    {dict.behindTheScenes.frames[index].label}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </SectionReveal>
     </Section>
   );
 }

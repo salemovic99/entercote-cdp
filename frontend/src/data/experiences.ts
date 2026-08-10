@@ -21,22 +21,4 @@ export const experiences: readonly Experience[] = [
   { id: "group-dining", image: "experienceGroup", anchor: "group-dining" },
 ] as const;
 
-/** Behind-the-scenes rail. Frame labels come from `dict.behindTheScenes.frames`. */
-export const behindTheScenes: readonly { id: string; image: ImageKey }[] = [
-  { id: "fire", image: "btsFire" },
-  { id: "steak", image: "btsSteak" },
-  { id: "sauce", image: "btsSauce" },
-  { id: "plating", image: "btsPlating" },
-  { id: "dining-room", image: "btsDiningRoom" },
-  { id: "table", image: "btsTable" },
-] as const;
 
-/** Editorial masonry gallery. */
-export const galleryFrames: readonly { id: string; image: ImageKey }[] = [
-  { id: "one", image: "galleryOne" },
-  { id: "two", image: "galleryTwo" },
-  { id: "three", image: "galleryThree" },
-  { id: "four", image: "galleryFour" },
-  { id: "five", image: "galleryFive" },
-  { id: "six", image: "gallerySix" },
-] as const;

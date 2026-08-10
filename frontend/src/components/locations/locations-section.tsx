@@ -2,7 +2,6 @@ import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 
 import { Section, SectionBar } from "@/components/layout/section";
 import { SectionReveal, StaggerContainer, StaggerItem } from "@/components/motion";
-import { BrandImage } from "@/components/ui/brand-image";
 import { Button } from "@/components/ui/button";
 import { locations, type Location } from "@/data/locations";
 import type { Locale } from "@/i18n/config";
@@ -12,11 +11,10 @@ import { sectionId } from "@/i18n/routing";
 /**
  * Locations.
  *
- * Bordered panels with a mono detail table and a black operational-hours
- * block, following the reference. Every operational field is a placeholder
- * token until real data lands, so the map and directions affordances render
- * only when a location actually has a URL — a dead link is worse than an
- * absent one.
+ * Bordered panels with a mono detail table, following the reference. Every
+ * operational field is a placeholder token until real data lands, so the
+ * directions affordance renders only when a location actually has a URL — a
+ * dead link is worse than an absent one.
  */
 export function LocationsSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -41,23 +39,6 @@ export function LocationsSection({ locale, dict }: { locale: Locale; dict: Dicti
           ))}
         </StaggerContainer>
       </div>
-
-      {/* Map plate. A slot until a real embed is wired in. */}
-      <SectionReveal className="mt-6">
-        <div className="u-box overflow-hidden">
-          <div className="flex items-center justify-between gap-4 border-b-3 border-ink px-5 py-3">
-            <span className="u-meta text-ink">{dict.locations.mapLabel}</span>
-            <span className="u-chip text-muted">{dict.placeholder.address}</span>
-          </div>
-          <BrandImage
-            imageKey="locationMap"
-            locale={locale}
-            sizes="100vw"
-            className="aspect-21/9 w-full"
-            imageClassName="object-cover grayscale"
-          />
-        </div>
-      </SectionReveal>
     </Section>
   );
 }

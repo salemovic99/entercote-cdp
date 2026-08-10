@@ -39,7 +39,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("relative scroll-mt-24", toneStyles[tone], className)}
+      className={cn("relative scroll-mt-40", toneStyles[tone], className)}
     >
       {bleed ? (
         children

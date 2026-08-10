@@ -68,8 +68,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    /* Anchor targets must clear the fixed header. */
-    scroll-padding-top: 6rem;
+    /* Anchor targets must clear the fixed contact bar + header (9.5rem). */
+    scroll-padding-top: 10rem;
   }
 
   body {

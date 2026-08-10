@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin, Navigation } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -183,9 +183,8 @@ function BranchPanel({
       </div>
 
       <dl className="mt-auto border-t-3 border-ink">
-        <DetailRow icon={MapPin} label={dict.locations.address} value={branch.address[locale]} />
-        <DetailRow icon={Clock} label={dict.locations.hours} value={branch.hours[locale]} />
-        <DetailRow icon={Phone} label={dict.locations.phone} value={branch.phone[locale]} last />
+        <DetailRow icon={MapPin} label={dict.locations.address} value={branch.address[locale]} last />
+        
       </dl>
 
       <div className="flex flex-wrap gap-3 border-t-3 border-ink p-6 sm:p-7">

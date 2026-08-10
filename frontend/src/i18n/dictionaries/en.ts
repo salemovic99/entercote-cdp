@@ -33,6 +33,7 @@ const en = {
     closeMenu: "Close navigation menu",
     skipToContent: "Skip to content",
     home: "Home",
+    call: "Call us",
   },
 
   language: {

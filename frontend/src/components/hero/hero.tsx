@@ -22,7 +22,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <section
       id={sectionId("home")}
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-ink"
+      className="relative isolate flex min-h-[calc(100svh-9.5rem)] items-center overflow-hidden bg-ink"
     >
       <BrandImage
         imageKey="heroSauce"

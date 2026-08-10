@@ -94,7 +94,7 @@ export default async function LocaleLayout({
         <LocaleProvider locale={locale}>
           <CinematicPageTransition />
           <SiteHeader locale={locale} dict={dict} />
-          <main id="main" className="pt-20">
+          <main id="main" className="pt-[9.5rem]">
             {children}
           </main>
           <SiteFooter locale={locale} dict={dict} />

@@ -32,6 +32,7 @@ const ar = {
     closeMenu: "إغلاق قائمة التنقل",
     skipToContent: "تخطَّ إلى المحتوى",
     home: "الرئيسية",
+    call: "اتصل بنا",
   },
 
   language: {

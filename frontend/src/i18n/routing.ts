@@ -9,7 +9,6 @@ import { defaultLocale, isLocale, locales, type Locale } from "./config";
  */
 export const sections = {
   home: "top",
-  experience: "experience",
   story: "story",
   locations: "locations",
   reservations: "reserve",

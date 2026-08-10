@@ -25,8 +25,10 @@ export function Pillars({ locale, dict }: { locale: Locale; dict: Dictionary }) 
     {
       id: "room",
       image: "diningSconces",
-      title: dict.experience.items[1].title,
-      caption: dict.experience.items[1].body,
+      // Brand-supplied, like the leading panel's recipe note — the dining-room
+      // copy this used to borrow left with the experience section.
+      title: dict.brand.shortName,
+      caption: `${dict.brand.heritage} · ${dict.brand.origin}`,
     },
   ];
 

@@ -99,10 +99,6 @@ export const images = {
   fireSauce: slot("The sauce", "الصلصة", "green", 1600, 1000),
   firePlate: slot("The plate", "الطبق", "cream", 1600, 1000),
 
-  experiencePrivate: slot("Private dining", "الجلسات الخاصة", "green", 1600, 1100),
-  experienceDinner: slot("The perfect dinner", "العشاء المثالي", "black", 1600, 1100),
-  experienceGroup: slot("Group dining", "جلسات المجموعات", "cream", 1600, 1100),
-
 } as const satisfies Record<string, ImageEntry>;
 
 export type ImageKey = keyof typeof images;

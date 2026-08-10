@@ -22,7 +22,6 @@ const en = {
   },
 
   nav: {
-    experience: "Experience",
     story: "Story",
     locations: "Locations",
     reservations: "Reservations",
@@ -70,7 +69,6 @@ const en = {
       "A single cut, carved thin and served in two acts, so the second arrives as hot as the first. The sauce is poured at the table. The frites never stop coming.",
   },
 
-
   sauce: {
     eyebrow: "The sauce",
     titleLine1: "The secret",
@@ -114,31 +112,6 @@ const en = {
     body: "Chez Boubier, Genève, 1930. A house built on a single sauce and the discipline to change nothing about it.",
     readStory: "Read the story",
     timelineLabel: "Timeline",
-  },
-
-  experience: {
-    eyebrow: "The experience",
-    titleLine1: "The room",
-    titleLine2: "does half the work.",
-    intro: "Three ways to take the table, each shaped around a different kind of evening.",
-    discover: "Discover",
-    items: [
-      {
-        id: "private-dining",
-        title: "Private dining",
-        body: "A room held apart from the floor, for evenings that need their own walls.",
-      },
-      {
-        id: "the-perfect-dinner",
-        title: "The perfect dinner",
-        body: "Two covers, the full sequence, and a table that no one is waiting on.",
-      },
-      {
-        id: "group-dining",
-        title: "Group dining",
-        body: "The long table, served in one rhythm, so the room eats together.",
-      },
-    ],
   },
 
   behindTheScenes: {

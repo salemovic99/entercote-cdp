@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ExperienceSection } from "@/components/experience/experience-section";
 import { Hero } from "@/components/hero/hero";
 import { Pillars } from "@/components/layout/pillars";
 import { Ticker } from "@/components/layout/ticker";
@@ -69,7 +68,6 @@ export default async function HomePage({ params }: { params: Promise<PageParams>
       <Pillars locale={locale} dict={dict} />
       <StorySection locale={locale} dict={dict} />
       <FireToPlate locale={locale} dict={dict} />
-      <ExperienceSection locale={locale} dict={dict} />
       <LocationsSection locale={locale} dict={dict} />
       <ReserveSection locale={locale} dict={dict} />
     </>

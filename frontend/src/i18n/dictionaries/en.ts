@@ -206,9 +206,11 @@ const en = {
     firstName: "First Name",
     lastName: "Last Name",
     email: "Email Address",
+    phone: "Phone Number",
     enterFirstName: "ENTER FIRST NAME",
     enterLastName: "ENTER LAST NAME",
     enterEmail: "ENTER EMAIL",
+    enterPhone: "ENTER PHONE NUMBER",
     guests: "Guests",
     /** Shown in the summary before a field has been filled in. */
     empty: "—",

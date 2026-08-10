@@ -45,6 +45,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
 
   const [state, setState] = useState<"idle" | "submitting">("idle");
   /** Single line shown in the live region: validation or submission outcome. */
@@ -74,7 +75,8 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
     Boolean(partySize) &&
     firstName.trim() !== "" &&
     lastName.trim() !== "" &&
-    email.trim() !== "";
+    email.trim() !== "" &&
+    phone.trim() !== "";
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -98,6 +100,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
       firstName,
       lastName,
       email,
+      phone,
     });
 
     setState("idle");
@@ -287,16 +290,36 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
             />
           </div>
 
-          <Field
-            id={`${fieldId}-email`}
-            type="email"
-            label={dict.reservation.email}
-            placeholder={dict.reservation.enterEmail}
-            value={email}
-            onChange={setEmail}
-            className={inputClass}
-            autoComplete="email"
-          />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <Field
+              id={`${fieldId}-email`}
+              type="email"
+              label={dict.reservation.email}
+              placeholder={dict.reservation.enterEmail}
+              value={email}
+              onChange={setEmail}
+              className={inputClass}
+              autoComplete="email"
+              // Email addresses are Latin and read left-to-right in every
+              // locale; letting them inherit RTL mangles the caret and the
+              // position of the @ and the dots.
+              dir="ltr"
+            />
+            <Field
+              id={`${fieldId}-phone`}
+              type="tel"
+              inputMode="tel"
+              label={dict.reservation.phone}
+              placeholder={dict.reservation.enterPhone}
+              value={phone}
+              onChange={setPhone}
+              className={inputClass}
+              autoComplete="tel"
+              // Same for phone numbers: a leading + and the digit groups only
+              // read correctly left-to-right.
+              dir="ltr"
+            />
+          </div>
         </div>
       </div>
 
@@ -377,6 +400,8 @@ function Field({
   className,
   type = "text",
   autoComplete,
+  inputMode,
+  dir,
 }: {
   id: string;
   label: string;
@@ -386,6 +411,9 @@ function Field({
   className: string;
   type?: string;
   autoComplete?: string;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  /** Forces a direction on the value — for Latin-only fields under RTL. */
+  dir?: "ltr" | "rtl";
 }) {
   return (
     <div className="flex flex-col gap-2">
@@ -397,6 +425,8 @@ function Field({
         type={type}
         required
         autoComplete={autoComplete}
+        inputMode={inputMode}
+        dir={dir}
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}

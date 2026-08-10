@@ -32,6 +32,8 @@ export type ReservationDraft = {
   firstName: string;
   lastName: string;
   email: string;
+  /** Free-form: entered as typed, including any country code. */
+  phone: string;
 };
 
 export type ReservationResult =

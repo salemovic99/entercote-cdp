@@ -6,7 +6,6 @@ import { Hero } from "@/components/hero/hero";
 import { Pillars } from "@/components/layout/pillars";
 import { Ticker } from "@/components/layout/ticker";
 import { LocationsSection } from "@/components/locations/locations-section";
-import { MenuSection } from "@/components/menu/menu-section";
 import { ReserveSection } from "@/components/reservation/reserve-section";
 import { FireToPlate } from "@/components/story/fire-to-plate";
 import { StorySection } from "@/components/story/story-section";
@@ -68,7 +67,6 @@ export default async function HomePage({ params }: { params: Promise<PageParams>
       <Ticker items={dict.ticker.items} />
 
       <Pillars locale={locale} dict={dict} />
-      <MenuSection locale={locale} dict={dict} />
       <StorySection locale={locale} dict={dict} />
       <FireToPlate locale={locale} dict={dict} />
       <ExperienceSection locale={locale} dict={dict} />

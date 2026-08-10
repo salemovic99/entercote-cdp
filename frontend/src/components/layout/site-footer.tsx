@@ -40,13 +40,13 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
           </div>
 
           <nav aria-label={dict.footer.navigate}>
-            <h2 className="u-meta mb-4 text-accent">{dict.footer.navigate}</h2>
+            <h2 className="u-meta mb-4 text-green">{dict.footer.navigate}</h2>
             <ul className="space-y-2.5">
               {footerNav.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={sectionHref(locale, item.key)}
-                    className="u-meta-sm text-ink transition-colors duration-150 hover:text-accent focus-visible:text-accent"
+                    className="u-meta-sm text-ink transition-colors duration-150 hover:text-green focus-visible:text-green"
                   >
                     {item.label(dict)}
                   </Link>
@@ -56,7 +56,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
           </nav>
 
           <nav aria-label={dict.footer.social}>
-            <h2 className="u-meta mb-4 text-accent">{dict.footer.social}</h2>
+            <h2 className="u-meta mb-4 text-green">{dict.footer.social}</h2>
             <ul className="space-y-2.5">
               {socialLinks.map((social) => (
                 <li key={social.id}>
@@ -64,7 +64,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="u-meta-sm text-ink transition-colors duration-150 hover:text-accent focus-visible:text-accent"
+                    className="u-meta-sm text-ink transition-colors duration-150 hover:text-green focus-visible:text-green"
                   >
                     {social.label(dict)}
                   </a>
@@ -74,7 +74,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
           </nav>
 
           <div>
-            <h2 className="u-meta mb-4 text-accent">{dict.footer.language}</h2>
+            <h2 className="u-meta mb-4 text-green">{dict.footer.language}</h2>
             <LanguageSwitcher
               layout="stacked"
               label={dict.language.label}

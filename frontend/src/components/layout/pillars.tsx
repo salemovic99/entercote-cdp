@@ -49,7 +49,7 @@ export function Pillars({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             <h2 id="pillars-heading" className="u-display mt-5 text-[clamp(1.875rem,4vw,3rem)] text-ink">
               {dict.signature.titleLine1}
               <br />
-              <span className="text-accent">{dict.signature.titleLine2}</span>
+              <span className="text-green">{dict.signature.titleLine2}</span>
             </h2>
 
             <p className="mt-5 text-sm leading-relaxed text-muted">{dict.signature.intro}</p>

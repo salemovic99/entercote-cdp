@@ -14,7 +14,6 @@ export type NavItem = {
 };
 
 export const primaryNav: readonly NavItem[] = [
-  { key: "menu", label: (d) => d.nav.menu },
   { key: "experience", label: (d) => d.nav.experience },
   { key: "story", label: (d) => d.nav.story },
   { key: "locations", label: (d) => d.nav.locations },

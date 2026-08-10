@@ -9,7 +9,6 @@ import { defaultLocale, isLocale, locales, type Locale } from "./config";
  */
 export const sections = {
   home: "top",
-  menu: "menu",
   experience: "experience",
   story: "story",
   locations: "locations",
@@ -23,7 +22,7 @@ export function href(locale: Locale): string {
   return `/${locale}`;
 }
 
-/** A locale-qualified anchor, e.g. `/ar#menu`. */
+/** A locale-qualified anchor, e.g. `/ar#story`. */
 export function sectionHref(locale: Locale, key: SectionKey): string {
   const id = sections[key];
   return id === sections.home ? `/${locale}` : `/${locale}#${id}`;

@@ -52,8 +52,8 @@ export function Section({
 
 /**
  * A filled header bar above a panel group — the reference's `1. DETAILS` /
- * `2. SUMMARY` device. `accent` marks the one bar per screen that carries
- * emphasis.
+ * `2. SUMMARY` device. `accent` fills the bar with Brunswick Green rather
+ * than black, marking the one bar per screen that carries emphasis.
  */
 export function SectionBar({
   index,
@@ -73,7 +73,7 @@ export function SectionBar({
       id={id}
       className={cn(
         "u-bar flex items-center gap-3 px-5 py-3.5 text-lg sm:text-xl",
-        accent && "u-bar-accent",
+        accent && "u-bar-green",
         className,
       )}
     >
@@ -94,9 +94,9 @@ export function SectionEyebrow({
   className?: string;
 }) {
   return (
-    <p className={cn("u-meta flex items-center gap-3 text-accent", className)}>
+    <p className={cn("u-meta flex items-center gap-3 text-green", className)}>
       {index && <span className="u-numeral">{index}</span>}
-      <span aria-hidden="true" className="h-px w-8 bg-accent" />
+      <span aria-hidden="true" className="h-px w-8 bg-green" />
       <span>{children}</span>
     </p>
   );

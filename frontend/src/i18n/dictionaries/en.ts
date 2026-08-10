@@ -22,7 +22,6 @@ const en = {
   },
 
   nav: {
-    menu: "Menu",
     experience: "Experience",
     story: "Story",
     locations: "Locations",
@@ -49,7 +48,6 @@ const en = {
     titleLine1: "The art",
     titleLine2: "of steak.",
     tagline: "One cut. One sauce. A dining experience worth remembering.",
-    exploreMenu: "Explore menu",
     reserveTable: "Reserve a table",
     scroll: "Scroll",
   },
@@ -70,25 +68,14 @@ const en = {
     titleLine2: "center stage.",
     intro:
       "A single cut, carved thin and served in two acts, so the second arrives as hot as the first. The sauce is poured at the table. The frites never stop coming.",
-    viewFullMenu: "View the full menu",
-    priceLabel: "Price",
   },
 
-  menuPreview: {
-    eyebrow: "The menu",
-    titleLine1: "Everything else",
-    titleLine2: "is an accompaniment.",
-    intro:
-      "A short menu, held deliberately short. Each category exists to frame the entrecôte, never to compete with it.",
-    viewCategory: "View category",
-    openMenu: "Open the full menu",
-  },
 
   sauce: {
     eyebrow: "The sauce",
     titleLine1: "The secret",
     titleLine2: "behind the steak.",
-    body: "A butter sauce built in Genève in 1930 and carried, unchanged in intent, to every table since. It is the reason the plate arrives twice.",
+    body: "The Café de Paris sauce was created in Geneva in 1930 by Chef Boubier, and became a secret known to only a few. In 1942 the recipe passed to his daughter and her husband, beginning a legacy carried down through the generations, preserved without alteration.",
     recipeNote: "Café de Paris · Genève, 1930",
   },
 
@@ -170,7 +157,7 @@ const en = {
 
   locations: {
     eyebrow: "Our Locations",
-    /** Rendered as `title` + `titleHighlight`, the second word in bordeaux. */
+    /** Rendered as `title` + `titleHighlight`, the second word in green. */
     title: "Our",
     titleHighlight: "Branches",
     intro: "Every table is booked ahead. Walk-ins are seated when the floor allows.",

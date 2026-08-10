@@ -138,7 +138,7 @@ export function BranchGrid({ branches, locale, dict }: BranchGridProps) {
               aria-current={index === active ? "true" : undefined}
               className={cn(
                 "size-3 border-2 border-ink transition-colors duration-150",
-                index === active ? "bg-accent" : "bg-paper hover:bg-ink",
+                index === active ? "bg-green" : "bg-paper hover:bg-ink",
               )}
             >
               <span className="sr-only">
@@ -167,7 +167,7 @@ function BranchPanel({
     <article className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-4 p-6 sm:p-7">
         <div>
-          <span className="u-meta u-numeral text-accent">
+          <span className="u-meta u-numeral text-green">
             {String(index + 1).padStart(2, "0")}
           </span>
           <h3 className="u-headline mt-2 text-2xl text-ink sm:text-3xl">{branch.name[locale]}</h3>
@@ -178,7 +178,7 @@ function BranchPanel({
 
         <div className="flex shrink-0 flex-col items-end gap-2">
           <span className="u-chip text-ink">{branch.city[locale]}</span>
-          <span className="u-chip u-numeral border-accent text-accent">{branch.year}</span>
+          <span className="u-chip u-numeral border-green text-green">{branch.year}</span>
         </div>
       </div>
 
@@ -225,7 +225,7 @@ function DetailRow({
       )}
     >
       <dt className="u-meta-sm flex items-center gap-2.5 text-muted">
-        <Icon size={14} strokeWidth={2} aria-hidden="true" className="shrink-0 text-accent" />
+        <Icon size={14} strokeWidth={2} aria-hidden="true" className="shrink-0 text-green" />
         {label}
       </dt>
       <dd className="u-meta text-ink">{value}</dd>

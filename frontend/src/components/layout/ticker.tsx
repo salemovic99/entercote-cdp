@@ -55,7 +55,7 @@ function TickerItem({ label }: { label: string }) {
   return (
     <span className="flex shrink-0 items-center gap-6 px-6">
       <span className="u-meta whitespace-nowrap text-paper">{label}</span>
-      <span aria-hidden="true" className="u-meta text-accent-soft">
+      <span aria-hidden="true" className="u-meta text-gold">
         {"//"}
       </span>
     </span>

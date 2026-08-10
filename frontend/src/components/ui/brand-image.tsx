@@ -25,11 +25,11 @@ type BrandImageProps = {
 /**
  * Placeholder grounds. The registry's `tone` values predate the brutalist
  * retheme, so they are mapped here rather than renamed across every entry:
- * `green` becomes the bordeaux accent panel, `black` stays black, `cream`
- * becomes the off-white nested panel.
+ * `green` is the Brunswick Green panel, `black` stays black, `cream` becomes
+ * the off-white nested panel.
  */
 const toneStyles: Record<ImageTone, { surface: string; ink: string; rule: string }> = {
-  green: { surface: "bg-accent", ink: "text-accent-ink", rule: "border-paper/60" },
+  green: { surface: "bg-green", ink: "text-paper", rule: "border-paper/60" },
   black: { surface: "bg-ink", ink: "text-paper", rule: "border-paper/50" },
   cream: { surface: "bg-paper-2", ink: "text-ink", rule: "border-ink" },
 };

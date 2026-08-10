@@ -18,7 +18,7 @@ const buttonVariants = cva(
     "border-3 border-ink font-mono text-xs font-medium uppercase tracking-[0.02em]",
     "transition-[background-color,color,border-color,transform,box-shadow]",
     "duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)]",
-    "focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent",
+    "focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-green",
     "disabled:pointer-events-none disabled:opacity-45",
     // Arabic sets in its own face; the mono face has no Arabic coverage.
     "[&:lang(ar)]:font-[family-name:var(--font-arabic)] [&:lang(ar)]:normal-case",
@@ -26,36 +26,40 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /** Primary. Bordeaux ground, white ink; inverts to black on hover. */
+        /**
+         * Primary. Satin Gold ground with black ink — 8.08:1, and the one
+         * place gold carries real weight on a light page. Inverts to black on
+         * hover, keeping the gold as the outline.
+         */
         accent: cn(
-          "u-block bg-accent text-accent-ink",
+          "u-block border-gold bg-gold text-ink",
+          "hover:bg-ink hover:text-gold focus-visible:bg-ink focus-visible:text-gold",
+          "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "rtl:active:-translate-x-[3px]",
+        ),
+        /** Secondary. White ground, black ink; inverts to green on hover. */
+        outline: cn(
+          "u-block bg-paper text-ink",
+          "hover:bg-green hover:text-paper focus-visible:bg-green focus-visible:text-paper",
+          "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "rtl:active:-translate-x-[3px]",
+        ),
+        /** Brunswick Green ground — the dominant fill on a light panel. */
+        solid: cn(
+          "u-block bg-green text-paper",
           "hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper",
           "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
           "rtl:active:-translate-x-[3px]",
         ),
-        /** Secondary. White ground, black ink; inverts to bordeaux on hover. */
-        outline: cn(
-          "u-block bg-paper text-ink",
-          "hover:bg-accent hover:text-accent-ink focus-visible:bg-accent focus-visible:text-accent-ink",
-          "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
-          "rtl:active:-translate-x-[3px]",
-        ),
-        /** Solid black. For the highest-priority action on a light panel. */
-        solid: cn(
-          "u-block bg-ink text-paper",
-          "hover:bg-accent hover:text-accent-ink focus-visible:bg-accent focus-visible:text-accent-ink",
-          "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
-          "rtl:active:-translate-x-[3px]",
-        ),
-        /** For use on a black ground. */
+        /** For use on a black or green ground. Gold stroke, gold ink. */
         onDark: cn(
-          "border-paper bg-transparent text-paper",
-          "hover:bg-paper hover:text-ink focus-visible:bg-paper focus-visible:text-ink",
+          "border-gold bg-transparent text-gold",
+          "hover:bg-gold hover:text-ink focus-visible:bg-gold focus-visible:text-ink",
         ),
         /** Rule-only, for tertiary actions. */
         ghost: cn(
           "border-transparent bg-transparent text-ink",
-          "hover:text-accent focus-visible:text-accent",
+          "hover:text-green focus-visible:text-green",
         ),
       },
       size: {

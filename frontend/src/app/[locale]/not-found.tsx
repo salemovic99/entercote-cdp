@@ -17,7 +17,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-[70svh] items-center bg-paper">
       <div className="mx-auto w-full max-w-[1600px] px-5 py-24 sm:px-8">
-        <p className="u-meta u-numeral text-accent">404</p>
+        <p className="u-meta u-numeral text-green">404</p>
         <h1 className="u-display mt-6 text-[clamp(2.5rem,8vw,6rem)] text-ink">{dict.brand.shortName}</h1>
         <p className="mt-6 max-w-md text-muted">{dict.hero.tagline}</p>
 

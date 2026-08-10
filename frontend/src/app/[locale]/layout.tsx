@@ -86,7 +86,7 @@ export default async function LocaleLayout({
       <body className="min-h-screen antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[200] focus:border-3 focus:border-ink focus:bg-accent focus:px-5 focus:py-3 focus:text-accent-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[200] focus:border-3 focus:border-ink focus:bg-green focus:px-5 focus:py-3 focus:text-paper"
         >
           {dict.nav.skipToContent}
         </a>

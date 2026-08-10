@@ -29,7 +29,7 @@ export function ExperienceSection({ locale, dict }: { locale: Locale; dict: Dict
 
           <div className="p-8 sm:p-12">
             <h3 className="u-display max-w-3xl text-[clamp(2rem,5.5vw,4rem)] text-ink">
-              {dict.experience.titleLine1} <span className="text-accent">{dict.experience.titleLine2}</span>
+              {dict.experience.titleLine1} <span className="text-green">{dict.experience.titleLine2}</span>
             </h3>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
               {dict.experience.intro}
@@ -61,7 +61,7 @@ export function ExperienceSection({ locale, dict }: { locale: Locale; dict: Dict
 
                 {/* Type plate — a bordered white block, not an overlay. */}
                 <div className="absolute inset-x-0 bottom-0 border-t-3 border-ink bg-paper p-6">
-                  <span className="u-meta u-numeral text-accent">
+                  <span className="u-meta u-numeral text-green">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h4 className="u-headline mt-2 text-xl text-ink sm:text-2xl">{copy.title}</h4>

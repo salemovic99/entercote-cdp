@@ -76,10 +76,10 @@ export function LanguageSwitcher({
                 isActive
                   ? tone === "dark"
                     ? "text-paper"
-                    : "text-accent"
+                    : "text-green"
                   : tone === "dark"
                     ? "text-paper/55 hover:text-paper"
-                    : "text-muted hover:text-accent",
+                    : "text-muted hover:text-green",
               )}
             >
               {layout === "inline" ? localeLabels[locale].short : localeLabels[locale].native}
@@ -87,7 +87,7 @@ export function LanguageSwitcher({
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-0.5 block h-0.5 bg-accent"
+                  className="absolute inset-x-0 -bottom-0.5 block h-0.5 bg-green"
                 />
               )}
             </Link>

@@ -19,7 +19,7 @@ export function ContactBar({ dict }: { dict: Dictionary }) {
       <div className="mx-auto flex h-10 w-full max-w-[1600px] items-center justify-center px-4 sm:px-6">
         <a
           href={`tel:${unifiedPhone.dial}`}
-          className="group inline-flex items-center gap-2.5 text-paper transition-colors duration-150 hover:text-accent-soft focus-visible:text-accent-soft"
+          className="group inline-flex items-center gap-2.5 text-paper transition-colors duration-150 hover:text-gold focus-visible:text-gold"
         >
           <Phone size={14} strokeWidth={2.5} aria-hidden="true" className="shrink-0" />
           <span className="u-meta-sm">{dict.nav.call}</span>

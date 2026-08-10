@@ -21,10 +21,10 @@ export function ReserveSection({ locale, dict }: { locale: Locale; dict: Diction
       <SectionReveal>
         <div className="u-box u-block">
           <div className="border-b-3 border-ink p-8 sm:p-12">
-            <p className="u-meta text-accent">{dict.finalCta.eyebrow}</p>
+            <p className="u-meta text-green">{dict.finalCta.eyebrow}</p>
             <h2 id="reserve-heading" className="u-display mt-5 text-[clamp(2.25rem,7vw,5rem)] text-ink">
               {dict.finalCta.titleLine1}{" "}
-              <span className="text-accent">{dict.finalCta.titleLine2}</span>
+              <span className="text-green">{dict.finalCta.titleLine2}</span>
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
               {dict.finalCta.body}

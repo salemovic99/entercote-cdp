@@ -92,10 +92,6 @@ export const images = {
 
   /* ---- Slots awaiting photography -------------------------------------- */
 
-  heroPortrait: slot("Hero — steak on the fire", "الصورة الرئيسية — اللحم على النار", "black", 1200, 1600),
-
-  signatureEntrecote: slot("The entrecôte", "الأنتروكوت", "green", 1200, 1500),
-  signatureFrites: slot("The frites", "البطاطس المقلية", "black", 1200, 900),
   signatureSauceBoat: slot("The sauce, poured", "الصلصة أثناء السكب", "green", 1200, 900),
 
   fireCut: slot("The cut", "القطع", "black", 1600, 1000),
@@ -107,7 +103,6 @@ export const images = {
   experienceDinner: slot("The perfect dinner", "العشاء المثالي", "black", 1600, 1100),
   experienceGroup: slot("Group dining", "جلسات المجموعات", "cream", 1600, 1100),
 
-  menuCategory: slot("Menu", "القائمة", "black", 1000, 1250),
 } as const satisfies Record<string, ImageEntry>;
 
 export type ImageKey = keyof typeof images;

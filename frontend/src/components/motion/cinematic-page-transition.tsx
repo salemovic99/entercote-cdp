@@ -12,7 +12,7 @@ import { easeCurtain } from "@/lib/motion";
 /**
  * Global route-change curtain.
  *
- * The sequence is: black curtain wipes across → a bordeaux rule sweeps through →
+ * The sequence is: black curtain wipes across → a gold rule sweeps through →
  * the CdP monogram holds → the curtain clears to reveal the new page.
  *
  * It runs on arrival rather than on departure. The App Router unmounts the old
@@ -61,9 +61,10 @@ export function CinematicPageTransition() {
           transition={{ duration: 0.62, ease: easeCurtain }}
           onAnimationComplete={() => setRun((previous) => ({ ...previous, visible: false }))}
         >
-          {/* Bordeaux rule sweeping through the curtain. */}
+          {/* Gold rule sweeping through the curtain. Gold, not green:
+              green on black is 2.54:1 and would barely register. */}
           <motion.span
-            className="absolute inset-x-0 top-1/2 h-1 bg-accent"
+            className="absolute inset-x-0 top-1/2 h-1 bg-gold"
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
             transition={{ duration: 0.5, ease: easeCurtain, delay: 0.1 }}

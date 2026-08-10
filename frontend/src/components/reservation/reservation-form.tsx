@@ -160,7 +160,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
                     size={18}
                     strokeWidth={2}
                     aria-hidden="true"
-                    className="mt-0.5 shrink-0 text-accent"
+                    className="mt-0.5 shrink-0 text-green"
                   />
                 </span>
 
@@ -187,7 +187,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
         {/* Date and time. */}
         <div className="grid grid-cols-1 border-b-3 border-ink sm:grid-cols-2">
           <div className="flex flex-col gap-2 border-b-3 border-ink p-5 sm:border-e-3 sm:border-b-0">
-            <label htmlFor={`${fieldId}-date`} className="u-meta text-accent">
+            <label htmlFor={`${fieldId}-date`} className="u-meta text-green">
               {dict.reservation.selectDate}
             </label>
             <div className="relative flex items-center">
@@ -209,7 +209,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
           </div>
 
           <div className="flex flex-col gap-2 p-5">
-            <label htmlFor={`${fieldId}-time`} className="u-meta text-accent">
+            <label htmlFor={`${fieldId}-time`} className="u-meta text-green">
               {dict.reservation.selectTime}
             </label>
             <div className="relative flex items-center">
@@ -238,7 +238,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
 
         {/* Party size. */}
         <fieldset className="flex flex-col gap-3 border-b-3 border-ink p-5">
-          <legend className="u-meta text-accent">{dict.reservation.partySize}</legend>
+          <legend className="u-meta text-green">{dict.reservation.partySize}</legend>
           <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
             {partySizes.map((size) => (
               <label key={size} className="cursor-pointer">
@@ -256,7 +256,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
                     "u-headline text-xl transition-colors duration-150",
                     "peer-checked:bg-ink peer-checked:text-paper",
                     "peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2",
-                    "peer-focus-visible:outline-accent",
+                    "peer-focus-visible:outline-green",
                     "hover:bg-paper-2 peer-checked:hover:bg-ink",
                   )}
                 >
@@ -325,7 +325,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
 
       {/* ---- 2. SUMMARY ---------------------------------------------------- */}
       <div className="flex flex-col lg:col-span-4">
-        <h3 className="u-bar u-bar-accent flex items-center gap-3 border-b-3 border-ink px-5 py-3.5 text-lg sm:text-xl">
+        <h3 className="u-bar u-bar-green flex items-center gap-3 border-b-3 border-ink px-5 py-3.5 text-lg sm:text-xl">
           <span className="u-numeral font-mono text-sm font-normal">02</span>
           {dict.reservation.summaryBar}
         </h3>
@@ -362,8 +362,8 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
                 "u-block flex w-full items-center justify-center gap-3 border-3 border-ink",
                 "bg-ink px-6 py-4 font-mono text-sm font-medium uppercase text-paper",
                 "transition-[background-color,color,transform,box-shadow] duration-150",
-                "hover:bg-accent focus-visible:bg-accent",
-                "focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent",
+                "hover:bg-green focus-visible:bg-green",
+                "focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-green",
                 "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
                 "rtl:active:-translate-x-[3px]",
                 "disabled:pointer-events-none disabled:opacity-40",
@@ -381,7 +381,7 @@ export function ReservationForm({ branches, locale, dict }: ReservationFormProps
 
             {/* Outcome. `aria-live` so the result is announced without moving
                 focus away from the button. */}
-            <p aria-live="polite" className="u-meta-sm mt-4 min-h-[1.5rem] text-accent">
+            <p aria-live="polite" className="u-meta-sm mt-4 min-h-[1.5rem] text-green">
               {notice}
             </p>
           </div>
@@ -417,7 +417,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="u-meta text-accent">
+      <label htmlFor={id} className="u-meta text-green">
         {label}
       </label>
       <input

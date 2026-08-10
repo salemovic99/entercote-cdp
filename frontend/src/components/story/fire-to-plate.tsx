@@ -43,9 +43,9 @@ export function FireToPlate({ locale, dict }: { locale: Locale; dict: Dictionary
           announced statically below, so the heading lives outside the pin. */}
       <div className="mx-auto w-full max-w-[1600px] px-5 pt-24 sm:px-8">
         <p className="flex items-center gap-4">
-          <span className="u-meta u-numeral text-accent-soft">{"//"}</span>
-          <span aria-hidden="true" className="h-px w-8 bg-accent-soft" />
-          <span className="u-meta text-accent-soft">{dict.fireToPlate.eyebrow}</span>
+          <span className="u-meta u-numeral text-gold">{"//"}</span>
+          <span aria-hidden="true" className="h-px w-8 bg-gold" />
+          <span className="u-meta text-gold">{dict.fireToPlate.eyebrow}</span>
         </p>
         <h2 id="fire-heading" className="u-display mt-5 text-[clamp(2.25rem,6vw,4.5rem)]">
           {dict.fireToPlate.title}
@@ -120,9 +120,9 @@ function ProgressRail({
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
       <div className="mx-auto flex w-full max-w-[1600px] items-center gap-5 px-5 pb-8 sm:px-8">
-        <span className="u-meta u-numeral text-accent-soft">{current}</span>
+        <span className="u-meta u-numeral text-gold">{current}</span>
         <span className="relative h-0.5 flex-1 bg-paper/25">
-          <motion.span className="absolute inset-y-0 start-0 block bg-accent-soft" style={{ width }} />
+          <motion.span className="absolute inset-y-0 start-0 block bg-gold" style={{ width }} />
         </span>
         <span className="u-meta u-numeral text-paper/50">{String(total).padStart(2, "0")}</span>
       </div>
@@ -220,7 +220,7 @@ function Stage({
           className="mx-auto w-full max-w-[1600px] px-5 pb-24 sm:px-8 sm:pb-28"
           style={{ y: textY }}
         >
-          <span className="u-meta u-numeral text-accent-soft">{stage.index}</span>
+          <span className="u-meta u-numeral text-gold">{stage.index}</span>
           <h3 className="u-display mt-4 text-[clamp(2.25rem,7vw,5.5rem)] text-paper">
             {stage.title}
           </h3>
@@ -242,9 +242,9 @@ function FireToPlateStatic({ locale, dict }: { locale: Locale; dict: Dictionary 
     <section aria-labelledby="fire-heading" className="bg-ink py-16 text-paper sm:py-24">
       <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
         <p className="flex items-center gap-4">
-          <span className="u-meta u-numeral text-accent-soft">{"//"}</span>
-          <span aria-hidden="true" className="h-px w-8 bg-accent-soft" />
-          <span className="u-meta text-accent-soft">{dict.fireToPlate.eyebrow}</span>
+          <span className="u-meta u-numeral text-gold">{"//"}</span>
+          <span aria-hidden="true" className="h-px w-8 bg-gold" />
+          <span className="u-meta text-gold">{dict.fireToPlate.eyebrow}</span>
         </p>
         <h2 id="fire-heading" className="u-display mt-5 text-[clamp(2.25rem,6vw,4.5rem)]">
           {dict.fireToPlate.title}
@@ -271,7 +271,7 @@ function FireToPlateStatic({ locale, dict }: { locale: Locale; dict: Dictionary 
                   imageClassName="object-cover grayscale"
                 />
               </div>
-              <span className="u-meta u-numeral mt-6 block text-accent-soft">{stage.index}</span>
+              <span className="u-meta u-numeral mt-6 block text-gold">{stage.index}</span>
               <h3 className="u-display mt-3 text-3xl text-paper">{stage.title}</h3>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/70">{stage.body}</p>
             </li>

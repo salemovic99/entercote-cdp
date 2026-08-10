@@ -1,31 +1,42 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   ENTRECÔTE CDP — BRUTALIST EDITION
+   ENTRECÔTE CAFÉ DE PARIS — BRUTALIST EDITION
 
-   Design tokens ported from `stitch_entrec_te_cdp_cinematic_dining/DESIGN.md`.
-
-   Neo-brutalist: white ground, 3px black strokes on everything, hard block
-   shadows with no blur, zero radius anywhere, tiled panels sharing borders,
-   monospaced metadata, and colour INVERSION on hover rather than tinting.
-   Deep Bordeaux is the single accent. Greys are avoided as brand colour —
-   depth comes from stroke weight and inversion, never from soft shadows.
+   Structure from `stitch_entrec_te_cdp_cinematic_dining/DESIGN.md`, colour
+   from the brand guideline: white ground, pure-black 3px strokes on
+   everything, hard block shadows with no blur, zero radius anywhere, tiled
+   panels sharing borders, monospaced metadata, and colour INVERSION on hover
+   rather than tinting. Brunswick Green is the dominant colour; Satin Gold is
+   the restrained accent.
    ============================================================================ */
 
 @theme {
-  /* ---- CORE PALETTE ------------------------------------------------------ */
-  --color-ink: #000000; /* structural strokes, headings, primary fills */
-  --color-paper: #ffffff; /* the page ground                             */
-  --color-paper-2: #f9f9f9; /* nested panel ground, one step down          */
-  --color-paper-3: #eeeeee; /* pressed / inset surfaces                    */
+  /* ---- PRIMARY PALETTE ---------------------------------------------------
+     The brand's four colours. Green is dominant; gold is the accent.
+     Black must stay PURE — never tinted to #111 / #1a1a1a. */
+  --color-green: #00594f; /* Brunswick Green — PANTONE 129-16 C */
+  --color-gold: #bb9d5a; /* Satin Gold      — PANTONE 12-5 C   */
+  --color-paper: #ffffff; /* the page ground                    */
+  --color-ink: #000000; /* structural 3px strokes             */
 
-  /* Deep Bordeaux — the only accent. Primary CTAs, active states, the one
-     word in a headline that carries emphasis. Used sparingly and never as a
-     large background except for deliberate section header bars. */
-  --color-accent: #8c4b50;
-  --color-accent-ink: #ffffff; /* text on an accent fill      */
-  --color-accent-deep: #793c41; /* hover / pressed accent      */
-  --color-accent-soft: #fdabb0; /* rare tint, chips only       */
+  /* Derived only for hover / pressed states. */
+  --color-green-deep: #00413a;
+  --color-gold-deep: #8c7644;
+
+  --color-paper-2: #f9f9f9; /* nested panel ground, one step down */
+
+  /* ---- WHERE EACH COLOUR MAY CARRY TEXT ----------------------------------
+     Gold is 2.60:1 on white — it can never set text on the page ground, only
+     rules and fills. That is what keeps it restrained. The usable pairings:
+
+       green on white   8.26:1   labels, eyebrows, numerals, highlight words
+       white on green   8.26:1   filled bars and panels
+       black on gold    8.08:1   the primary CTA
+       gold on black    8.08:1   accents on the dark sections
+       gold on green    3.18:1   large display text only, never body
+
+     Green on black is 2.54:1 — never pair them. */
 
   /* Text tiers. Kept minimal on purpose. */
   --color-body: #1a1c1c;
@@ -122,7 +133,7 @@
   }
 
   :focus-visible {
-    outline: var(--spacing-rule) solid var(--color-accent);
+    outline: var(--spacing-rule) solid var(--color-green);
     outline-offset: 2px;
   }
 
@@ -230,9 +241,9 @@
     text-transform: none;
   }
 
-  .u-bar-accent {
-    background-color: var(--color-accent);
-    color: var(--color-accent-ink);
+  .u-bar-green {
+    background-color: var(--color-green);
+    color: var(--color-paper);
   }
 
   /* Small sharp label chip — "SIDE", "VEG", "OUTPOST", prices. */

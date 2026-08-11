@@ -94,6 +94,34 @@ export const images = {
     height: 1200,
   },
 
+  /* ---- The room ---------------------------------------------------------
+     Both are the brand's own frames with the burned-in logo lockup trimmed
+     off the bottom. The gold wordmark already sits in the fixed header, so
+     repeating the full lockup inside the photography read as watermarking.
+     The uncropped originals stay registered below. */
+
+  roomMural: {
+    kind: "real",
+    src: "/brand/room-mural.jpg",
+    alt: {
+      en: "The dining room, with an Art Nouveau mural of two mirrored figures above the banquettes and a fringed chandelier overhead",
+      ar: "الصالة الرئيسية، وتعلوها جدارية بأسلوب الآرت نوفو تصوّر شخصيتين متقابلتين فوق المقاعد الوثيرة، وثريا مزيّنة بالشراريب",
+    },
+    width: 1080,
+    height: 1240,
+  },
+
+  roomSconces: {
+    kind: "real",
+    src: "/brand/room-sconces.jpg",
+    alt: {
+      en: "Wrought-iron wall sconces with opal glass globes lighting the panelled dining room after service begins",
+      ar: "إضاءة جدارية من الحديد المشغول بكرات زجاجية بيضاء تنير الصالة المكسوّة بالخشب بعد بدء الخدمة",
+    },
+    width: 1080,
+    height: 1240,
+  },
+
   diningMural: {
     kind: "real",
     src: "/brand/brand-mural.jpg",

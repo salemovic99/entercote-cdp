@@ -44,11 +44,12 @@ const en = {
 
   hero: {
     eyebrow: "Chez Boubier · Genève 1930",
-    titleLine1: "The art",
-    titleLine2: "of steak.",
+    titleLine1: "The perfect cut.",
+    titleLine2: "The perfect moment.",
     tagline: "One cut. One sauce. A dining experience worth remembering.",
     reserveTable: "Reserve a table",
     scroll: "Scroll",
+    skipIntro: "Skip intro",
   },
 
   ticker: {

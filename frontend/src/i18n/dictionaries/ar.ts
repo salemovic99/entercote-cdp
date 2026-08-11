@@ -41,11 +41,17 @@ const ar = {
 
   hero: {
     eyebrow: "شي بوبييه · جنيف ١٩٣٠",
-    titleLine1: "فنُّ",
-    titleLine2: "شريحة اللحم.",
+    // `قطعة` (the cut of meat), not `قَطْع` (the act of cutting) — it is the
+    // noun the ticker and the tagline already use, so the brand's key word
+    // stays the same across the site. The leading و on the second line is not
+    // decoration: English gets its parallelism from repeating "the perfect",
+    // Arabic gets it from the connective, and the two lines then scan as one.
+    titleLine1: "القطعةُ المثالية.",
+    titleLine2: "واللحظةُ المثالية.",
     tagline: "قطعةٌ واحدة، وصلصةٌ واحدة، وتجربةٌ تبقى في الذاكرة.",
     reserveTable: "احجز طاولتك",
     scroll: "تابع",
+    skipIntro: "تخطّي المقدّمة",
   },
 
   ticker: {

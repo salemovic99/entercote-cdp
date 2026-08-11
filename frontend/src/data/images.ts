@@ -57,6 +57,19 @@ export const images = {
     height: 1703,
   },
 
+  /** The hero. Cropped from the brand's own platter shot down to the cut
+   *  itself, because the cut is what the opening sequence reveals. */
+  heroCut: {
+    kind: "real",
+    src: "/brand/steak-macro.jpg",
+    alt: {
+      en: "Extreme close-up of a grilled entrecôte, sliced and fanned across Café de Paris sauce, the grill marks filling the frame",
+      ar: "لقطة قريبة جدًّا لشريحة أنتروكوت مشوية ومقطّعة فوق صلصة كافيه دو باريس، تملأ آثار الشواء إطار الصورة",
+    },
+    width: 2400,
+    height: 1350,
+  },
+
   storyHeritage: {
     kind: "real",
     src: "/brand/story-heritage.jpg",

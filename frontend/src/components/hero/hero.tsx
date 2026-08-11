@@ -1,21 +1,30 @@
-import Link from "next/link";
-
-import { SectionReveal } from "@/components/motion";
+import { KnifeCut } from "@/components/motion";
 import { BrandImage } from "@/components/ui/brand-image";
-import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { sectionHref, sectionId } from "@/i18n/routing";
 
+import { HeroCopy } from "./hero-copy";
+
 /**
  * The hero.
  *
- * A full-bleed photograph with a hard-bordered white panel floating over it —
- * the reference's central device. The photograph is desaturated so the panel's
- * black rules and the single green word carry all the colour, which is what
- * makes the composition read as brutalist rather than as a stock hero.
+ * The page opens on a Brunswick Green screen. A gold line draws down the
+ * centre, widens into a knife, descends, and the screen splits along the cut
+ * to reveal an extreme macro of the entrecôte. The title card settles onto it.
  *
- * Server component; nothing here is interactive.
+ * The transition is the point: cutting is what this restaurant does, so the
+ * cut is what introduces it. The device is factored into `<KnifeCut>` and
+ * `<KnifeBlade>` so it can carry section transitions later.
+ *
+ * Still a server component. `<HeroCopy>` is the only client boundary, and the
+ * photograph is a sibling of the cut rather than a child — it must stay in the
+ * server render at full opacity for `priority` to emit its preload and for the
+ * image to remain the LCP candidate. Covering it is fine; fading it is not.
+ *
+ * Note there is no `<SectionReveal>` here any more. It animates `y`, which
+ * writes a transform, which would make this section the containing block for
+ * the cut's fixed overlay and stop it covering the header.
  */
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -25,44 +34,43 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       className="relative isolate flex min-h-[calc(100svh-9.5rem)] items-center overflow-hidden bg-ink"
     >
       <BrandImage
-        imageKey="heroSauce"
+        imageKey="heroCut"
         locale={locale}
         priority
         sizes="100vw"
         className="absolute inset-0 -z-10 h-full w-full"
         imageClassName="object-cover object-center"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/35" />
 
-      <div className="mx-auto w-full max-w-[1600px] px-4 py-24 sm:px-6">
-        <SectionReveal className="mx-auto max-w-3xl">
-          <div className="u-box u-block p-8 sm:p-12 lg:p-16">
-            <p className="u-meta text-green">{dict.hero.eyebrow}</p>
+      {/* Measured against this crop, not guessed. The flat scrim carries the
+          worst case (white 8.4:1, gold 3.26:1 on large display text); the
+          gradient weights the centre band where the type actually sits. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/65" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/40 to-ink/80"
+      />
 
-            <h1 id="hero-heading" className="u-display mt-6 text-[clamp(2.75rem,9vw,6.5rem)]">
-              <span className="block text-gold">{dict.hero.titleLine1}</span>
-              {/* The single accented word — the reference's one flash of colour. */}
-              <span className="block text-green">{dict.hero.titleLine2}</span>
-            </h1>
+      {/* Without this, a visitor with JS disabled gets the SSR'd sealed state
+          for ever: a permanently green screen over invisible copy. */}
+      <noscript>
+        <style>{`[data-cut-overlay]{display:none!important}[data-cut-copy]{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
 
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              {dict.hero.tagline}
-            </p>
-
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              {/* Leads into the page. Pointed at the story now that there is
-                  no menu section to explore. */}
-              <Button asChild variant="solid" size="lg">
-                <Link href={sectionHref(locale, "story")}>{dict.story.readStory}</Link>
-              </Button>
-
-              <Button asChild variant="outline" size="lg">
-                <Link href={sectionHref(locale, "reservations")}>{dict.hero.reserveTable}</Link>
-              </Button>
-            </div>
-          </div>
-        </SectionReveal>
-      </div>
+      <KnifeCut
+        skipLabel={dict.hero.skipIntro}
+        className="mx-auto w-full max-w-[1600px] px-4 py-24 sm:px-6"
+      >
+        <HeroCopy
+          eyebrow={dict.hero.eyebrow}
+          wordmark={dict.brand.shortName}
+          lines={[dict.hero.titleLine1, dict.hero.titleLine2]}
+          storyHref={sectionHref(locale, "story")}
+          storyLabel={dict.story.readStory}
+          reserveHref={sectionHref(locale, "reservations")}
+          reserveLabel={dict.hero.reserveTable}
+        />
+      </KnifeCut>
     </section>
   );
 }

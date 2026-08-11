@@ -51,7 +51,6 @@ const ar = {
     tagline: "قطعةٌ واحدة، وصلصةٌ واحدة، وتجربةٌ تبقى في الذاكرة.",
     reserveTable: "احجز طاولتك",
     scroll: "تابع",
-    skipIntro: "تخطّي المقدّمة",
   },
 
   ticker: {

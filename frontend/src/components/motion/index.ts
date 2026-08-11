@@ -10,8 +10,6 @@ export { AnimatedArrow } from "./animated-arrow";
 export { CinematicPageTransition } from "./cinematic-page-transition";
 export { DirectionalReveal } from "./directional-reveal";
 export { ImageReveal } from "./image-reveal";
-export { KnifeBlade } from "./knife-blade";
-export { KnifeCut } from "./knife-cut";
 export { MagneticButton } from "./magnetic-button";
 export { ParallaxImage } from "./parallax-image";
 export { ScrollStory } from "./scroll-story";

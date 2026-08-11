@@ -49,7 +49,6 @@ const en = {
     tagline: "One cut. One sauce. A dining experience worth remembering.",
     reserveTable: "Reserve a table",
     scroll: "Scroll",
-    skipIntro: "Skip intro",
   },
 
   ticker: {

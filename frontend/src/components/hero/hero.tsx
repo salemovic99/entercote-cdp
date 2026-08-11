@@ -1,30 +1,22 @@
-import { KnifeCut } from "@/components/motion";
+import Link from "next/link";
+
+import { SectionReveal } from "@/components/motion";
 import { BrandImage } from "@/components/ui/brand-image";
+import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { sectionHref, sectionId } from "@/i18n/routing";
 
-import { HeroCopy } from "./hero-copy";
-
 /**
  * The hero.
  *
- * The page opens on a Brunswick Green screen. A gold line draws down the
- * centre, widens into a knife, descends, and the screen splits along the cut
- * to reveal an extreme macro of the entrecôte. The title card settles onto it.
+ * A full-bleed extreme macro of the entrecôte — the cut itself, grill marks
+ * filling the frame — with the title card set directly over it. No panel: the
+ * photograph carries the composition, and the type sits in it rather than on a
+ * card floating above it.
  *
- * The transition is the point: cutting is what this restaurant does, so the
- * cut is what introduces it. The device is factored into `<KnifeCut>` and
- * `<KnifeBlade>` so it can carry section transitions later.
- *
- * Still a server component. `<HeroCopy>` is the only client boundary, and the
- * photograph is a sibling of the cut rather than a child — it must stay in the
- * server render at full opacity for `priority` to emit its preload and for the
- * image to remain the LCP candidate. Covering it is fine; fading it is not.
- *
- * Note there is no `<SectionReveal>` here any more. It animates `y`, which
- * writes a transform, which would make this section the containing block for
- * the cut's fixed overlay and stop it covering the header.
+ * Server component. `SectionReveal` is the only client boundary, and it is the
+ * same entrance every other section on the page uses.
  */
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -42,35 +34,42 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         imageClassName="object-cover object-center"
       />
 
-      {/* Measured against this crop, not guessed. The flat scrim carries the
-          worst case (white 8.4:1, gold 3.26:1 on large display text); the
-          gradient weights the centre band where the type actually sits. */}
+      {/* Measured against this crop rather than guessed. The flat scrim carries
+          the worst case — white at 8.4:1, gold at 3.26:1, which clears the 3:1
+          large-text threshold but not the 4.5:1 body one. That is why the
+          eyebrow below is white and gold is spent only on the wordmark. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/65" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/40 to-ink/80"
       />
 
-      {/* Without this, a visitor with JS disabled gets the SSR'd sealed state
-          for ever: a permanently green screen over invisible copy. */}
-      <noscript>
-        <style>{`[data-cut-overlay]{display:none!important}[data-cut-copy]{opacity:1!important;transform:none!important}`}</style>
-      </noscript>
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-24 sm:px-6">
+        <SectionReveal className="mx-auto max-w-4xl text-center">
+          <p className="u-meta text-paper">{dict.hero.eyebrow}</p>
 
-      <KnifeCut
-        skipLabel={dict.hero.skipIntro}
-        className="mx-auto w-full max-w-[1600px] px-4 py-24 sm:px-6"
-      >
-        <HeroCopy
-          eyebrow={dict.hero.eyebrow}
-          wordmark={dict.brand.shortName}
-          lines={[dict.hero.titleLine1, dict.hero.titleLine2]}
-          storyHref={sectionHref(locale, "story")}
-          storyLabel={dict.story.readStory}
-          reserveHref={sectionHref(locale, "reservations")}
-          reserveLabel={dict.hero.reserveTable}
-        />
-      </KnifeCut>
+          {/* Sized well below the old hero's 9vw: "The perfect moment." is
+              twice the length of "of steak.", and the Arabic display face sets
+              ~40% taller again at the same size. */}
+          <h1 id="hero-heading" className="u-display mt-7 text-[clamp(2.25rem,6.5vw,5.5rem)]">
+            <span className="block text-gold">{dict.brand.shortName}</span>
+            <span className="mt-2 block text-paper">{dict.hero.titleLine1}</span>
+            <span className="block text-paper">{dict.hero.titleLine2}</span>
+          </h1>
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            {/* The one primary action on the screen. Gold ground, black ink, 8.08:1. */}
+            <Button asChild variant="accent" size="lg">
+              <Link href={sectionHref(locale, "reservations")}>{dict.hero.reserveTable}</Link>
+            </Button>
+
+            {/* The variant that exists precisely for a black or green ground. */}
+            <Button asChild variant="onDark" size="lg">
+              <Link href={sectionHref(locale, "story")}>{dict.story.readStory}</Link>
+            </Button>
+          </div>
+        </SectionReveal>
+      </div>
     </section>
   );
 }

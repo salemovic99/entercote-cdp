@@ -359,23 +359,6 @@
     scroll-behavior: auto;
   }
 
-  /* The knife cut is removed, not shortened. A blade wiping across the whole
-     viewport is exactly the kind of large-area motion this query exists to
-     suppress, so a reduced-motion visitor gets the finished hero immediately.
-
-     This has to be CSS rather than the `useReducedMotion()` hook alone: the
-     hook normalises `null` to `false` on the first render and only reports
-     true after mount, so a JS-only guard shows one green frame. The same two
-     attributes back the <noscript> fallback in the hero. */
-  [data-cut-overlay] {
-    display: none !important;
-  }
-
-  [data-cut-copy] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
   *,
   *::before,
   *::after {

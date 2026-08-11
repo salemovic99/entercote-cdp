@@ -57,8 +57,21 @@ export const images = {
     height: 1703,
   },
 
-  /** The hero. Cropped from the brand's own platter shot down to the cut
-   *  itself, because the cut is what the opening sequence reveals. */
+  /** The hero. The whole formula in one frame — steak, sauce, frites, salad —
+   *  downscaled from the brand's 6048px original, which is far more pixels
+   *  than the cell ever renders. */
+  heroFormula: {
+    kind: "real",
+    src: "/brand/hero-formula.jpg",
+    alt: {
+      en: "The full Entrecôte table: sliced grilled entrecôte under Café de Paris sauce on a silver warming platter, with frites, a green salad, bread and butter set on monogrammed linen",
+      ar: "طاولة أنتروكوت كاملة: شرائح أنتروكوت مشوية تحت صلصة كافيه دو باريس على طبق فضّي مُدفّأ، إلى جانبها البطاطس المقلية وسلطة خضراء وخبز وزبدة على مفرش موشّى بشعار المطعم",
+    },
+    width: 2400,
+    height: 1596,
+  },
+
+  /** The tight macro crop of the cut, taken from the same original. */
   heroCut: {
     kind: "real",
     src: "/brand/steak-macro.jpg",

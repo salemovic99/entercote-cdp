@@ -61,7 +61,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               className={`${CELL} min-h-[18rem] sm:col-span-2 lg:row-span-3 lg:min-h-0`}
             >
               <BrandImage
-                imageKey="heroCut"
+                imageKey="heroFormula"
                 locale={locale}
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
